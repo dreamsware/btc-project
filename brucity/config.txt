@@ -1,0 +1,47 @@
+# Brucity v2.0 - Configuration File
+
+# Modalità prefisso/suffisso (uno dei due deve essere 'auto')
+# PREFIX mode: ADDRESSES=<prefisso>  e  SUFFIX=auto
+# SUFFIX mode: ADDRESSES=auto        e  SUFFIX=<suffisso>
+#
+# Caratteri validi Base58: 123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz
+# NON usare: 0, O, I, l  (non esistono in Base58)
+ADDRESSES=1PWo3JeB
+SUFFIX=auto
+
+# Modalità generazione (opzionale, default: 0)
+# RANDOM=0  → Incrementale: chiavi sequenziali k, k+1, k+2, ...
+#             Usa addizione di punto (molto veloce)
+#             ~160 MKeys/sec effective (6 variations)
+#
+# RANDOM=1  → Random start + incrementale: parte da posizione casuale,
+#             poi avanza in modo incrementale. Stessa velocità di RANDOM=0.
+#             Si ri-randomizza ogni ~1000 batch per coprire lo spazio.
+RANDOM=1
+
+# Intervallo di ricerca (opzionale, valido per entrambe le modalità)
+# Valori in esadecimale (senza prefisso 0x)
+# START_KEY: chiave privata da cui iniziare (default: 1)
+# END_KEY:   chiave privata a cui fermarsi (default: nessun limite)
+#
+# Esempi:
+#   Ricerca nella prima metà dello spazio:
+#     START_KEY=1
+#     END_KEY=7FFFFFFFFFFFFFFF
+#
+#   Ricerca a partire da una chiave specifica:
+#     START_KEY=A3F1B200C4D9
+#
+#   Ricerca in un range ristretto (per test):
+#     START_KEY=1
+#     END_KEY=FFFFFFFF
+#
+# Nota: supporta chiavi fino a 256-bit (intero spazio secp256k1)
+START_KEY=400000000000000000
+END_KEY=7fffffffffffffffff
+
+# Thread CPU aggiuntivi (opzionale, default: 0 = disabilitato)
+# Aggiunge N worker CPU che cercano in parallelo con la GPU.
+# Ogni thread CPU fa ~270 KKeys/s (la GPU fa ~3300 MKeys/s).
+# Utile per sfruttare core CPU inattivi e coprire più keyspace casuale.
+CPU_THREADS=6
