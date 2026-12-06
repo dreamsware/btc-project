@@ -1,0 +1,7 @@
+*.o
+lightspeed_core
+dlink.o
+*.cache
+*.dat
+success.txt
+checkpoint*
