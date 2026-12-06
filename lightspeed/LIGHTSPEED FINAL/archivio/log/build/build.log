@@ -1,0 +1,746 @@
+/usr/local/cuda-13.1/bin/nvcc -std=c++17 -O3 -rdc=true --ptxas-options=-v -I./include -I./kernels -gencode arch=compute_86,code=sm_86 -gencode arch=compute_89,code=sm_89 -gencode arch=compute_120,code=sm_120 -gencode arch=compute_120,code=compute_120 -c main.cu -o main.o
+/usr/local/cuda-13.1/bin/nvcc -std=c++17 -O3 -rdc=true --ptxas-options=-v -I./include -I./kernels -gencode arch=compute_86,code=sm_86 -gencode arch=compute_89,code=sm_89 -gencode arch=compute_120,code=sm_120 -gencode arch=compute_120,code=compute_120 -c kernels/kangaroo_kernels.cu -o kernels/kangaroo_kernels.o
+main.cu(1807): warning #1650-D: result of call is not used
+                      secp256k1_ec_pubkey_negate(vctx, &mid_G);
+                      ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+main.cu(1866): warning #1650-D: result of call is not used
+                      if (dist_neg) secp256k1_ec_pubkey_negate(vctx, &dG);
+                                    ^
+
+main.cu(1880): warning #1650-D: result of call is not used
+                      if (inv) secp256k1_ec_pubkey_negate(vctx, &expected_pk);
+                               ^
+
+main.cu(1807): warning #1650-D: result of call is not used
+                      secp256k1_ec_pubkey_negate(vctx, &mid_G);
+                      ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+main.cu(1866): warning #1650-D: result of call is not used
+                      if (dist_neg) secp256k1_ec_pubkey_negate(vctx, &dG);
+                                    ^
+
+main.cu(1880): warning #1650-D: result of call is not used
+                      if (inv) secp256k1_ec_pubkey_negate(vctx, &expected_pk);
+                               ^
+
+ptxas info    : 0 bytes gmem
+main.cu(1807): warning #1650-D: result of call is not used
+                      secp256k1_ec_pubkey_negate(vctx, &mid_G);
+                      ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+main.cu(1866): warning #1650-D: result of call is not used
+                      if (dist_neg) secp256k1_ec_pubkey_negate(vctx, &dG);
+                                    ^
+
+main.cu(1880): warning #1650-D: result of call is not used
+                      if (inv) secp256k1_ec_pubkey_negate(vctx, &expected_pk);
+                               ^
+
+ptxas info    : 0 bytes gmem
+main.cu(1807): warning #1650-D: result of call is not used
+                      secp256k1_ec_pubkey_negate(vctx, &mid_G);
+                      ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+main.cu(1866): warning #1650-D: result of call is not used
+                      if (dist_neg) secp256k1_ec_pubkey_negate(vctx, &dG);
+                                    ^
+
+main.cu(1880): warning #1650-D: result of call is not used
+                      if (inv) secp256k1_ec_pubkey_negate(vctx, &expected_pk);
+                               ^
+
+ptxas info    : 0 bytes gmem
+main.cu: In function ‘int main(int, char**)’:
+main.cu:1807:27: warning: ignoring return value of ‘int secp256k1_ec_pubkey_negate(const secp256k1_context*, secp256k1_pubkey*)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 1807 |                     secp256k1_ec_pubkey_negate(vctx, &mid_G);
+      |                     ~~~~~~^~~~~~~~~~~~~~
+main.cu: In lambda function:
+main.cu:1866:43: warning: ignoring return value of ‘int secp256k1_ec_pubkey_negate(const secp256k1_context*, secp256k1_pubkey*)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 1866 |                     if (dist_neg) secp256k1_ec_pubkey_negate(vctx, &dG);
+      |                     ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~
+main.cu:1880:38: warning: ignoring return value of ‘int secp256k1_ec_pubkey_negate(const secp256k1_context*, secp256k1_pubkey*)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 1880 |                     if (inv) secp256k1_ec_pubkey_negate(vctx, &expected_pk);
+      |                     ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~
+/usr/local/cuda-13.1/bin/nvcc -std=c++17 -O3 -rdc=true --ptxas-options=-v -I./include -I./kernels -gencode arch=compute_86,code=sm_86 -gencode arch=compute_89,code=sm_89 -gencode arch=compute_120,code=sm_120 -gencode arch=compute_120,code=compute_120 -c src/multi_gpu.cpp -o src/multi_gpu.o
+ptxas info    : 827 bytes gmem, 49212 bytes cmem[3]
+ptxas info    : Function properties for _ZN50_INTERNAL_6ed6ce7e_19_kangaroo_kernels_cu_c64c852b9field_mulERK9uint256_tS2_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 95.679 ms
+ptxas info    : Function properties for _ZN50_INTERNAL_6ed6ce7e_19_kangaroo_kernels_cu_c64c852b9field_sqrERK9uint256_t
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 25.336 ms
+ptxas info    : Function properties for _ZN50_INTERNAL_6ed6ce7e_19_kangaroo_kernels_cu_c64c852b19device_point_doubleERK14Point_Jacobian
+    208 bytes stack frame, 8 bytes spill stores, 8 bytes spill loads
+ptxas info    : Compile time = 97.938 ms
+ptxas info    : Function properties for _ZN50_INTERNAL_6ed6ce7e_19_kangaroo_kernels_cu_c64c852b16device_point_addERK14Point_JacobianS2_
+    536 bytes stack frame, 8 bytes spill stores, 8 bytes spill loads
+ptxas info    : Compile time = 79.205 ms
+ptxas info    : Function properties for _ZN50_INTERNAL_6ed6ce7e_19_kangaroo_kernels_cu_c64c852b16device_point_mulE9uint256_tRK14Point_Jacobian
+    320 bytes stack frame, 8 bytes spill stores, 8 bytes spill loads
+ptxas info    : Compile time = 101.892 ms
+ptxas info    : Function properties for _ZN50_INTERNAL_6ed6ce7e_19_kangaroo_kernels_cu_c64c852b9field_invERK9uint256_t
+    40 bytes stack frame, 36 bytes spill stores, 36 bytes spill loads
+ptxas info    : Compile time = 234.575 ms
+ptxas info    : Function properties for _ZN50_INTERNAL_6ed6ce7e_19_kangaroo_kernels_cu_c64c852b25device_jacobian_to_affineERK14Point_Jacobian
+    160 bytes stack frame, 60 bytes spill stores, 60 bytes spill loads
+ptxas info    : Compile time = 14.091 ms
+ptxas info    : Function properties for _ZN50_INTERNAL_6ed6ce7e_19_kangaroo_kernels_cu_c64c852b13field_mul_ptxERK9uint256_tS2_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 47.458 ms
+ptxas info    : Compiling entry function '_Z19kernelC_loop_escapeP8KangarooPjP19Point_Device_AffineP9uint256_tPhiS5_S5_ii' for 'sm_86'
+ptxas info    : Function properties for _Z19kernelC_loop_escapeP8KangarooPjP19Point_Device_AffineP9uint256_tPhiS5_S5_ii
+    160 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 90 registers, used 1 barriers, 49152 bytes smem, 424 bytes cmem[0]
+ptxas info    : Compile time = 77.190 ms
+ptxas info    : Compiling entry function '_Z19kernelB_distance_dpP8KangarooPKtPK9uint256_tPKhP12GPUHashTablePiPS3_P13DPExportEntrySA_iiiiS5_PmPj' for 'sm_86'
+ptxas info    : Function properties for _Z19kernelB_distance_dpP8KangarooPKtPK9uint256_tPKhP12GPUHashTablePiPS3_P13DPExportEntrySA_iiiiS5_PmPj
+    208 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 55 registers, used 1 barriers, 16384 bytes smem, 464 bytes cmem[0]
+ptxas info    : Compile time = 75.684 ms
+ptxas info    : Compiling entry function '_Z14kernel_unifiedILi8EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii' for 'sm_86'
+ptxas info    : Function properties for _Z14kernel_unifiedILi8EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii
+    1568 bytes stack frame, 1000 bytes spill stores, 1772 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 416 bytes cmem[0]
+ptxas info    : Compile time = 3511.511 ms
+ptxas info    : Compiling entry function '_Z16kernelA_unified8P8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS1_ii' for 'sm_86'
+ptxas info    : Function properties for _Z16kernelA_unified8P8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS1_ii
+    1872 bytes stack frame, 1436 bytes spill stores, 2544 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 49152 bytes smem, 416 bytes cmem[0]
+ptxas info    : Compile time = 5811.007 ms
+ptxas info    : Compiling entry function '_Z18kernelA_walk_batchILi32EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_ii' for 'sm_86'
+ptxas info    : Function properties for _Z18kernelA_walk_batchILi32EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_ii
+    5792 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 156 registers, used 1 barriers, 408 bytes cmem[0]
+ptxas info    : Compile time = 2152.345 ms
+ptxas info    : Compiling entry function '_Z18kernelA_walk_batchILi24EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_ii' for 'sm_86'
+ptxas info    : Function properties for _Z18kernelA_walk_batchILi24EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_ii
+    4448 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 156 registers, used 1 barriers, 408 bytes cmem[0]
+ptxas info    : Compile time = 2773.649 ms
+ptxas info    : Compiling entry function '_Z18kernelA_walk_batchILi16EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_ii' for 'sm_86'
+ptxas info    : Function properties for _Z18kernelA_walk_batchILi16EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_ii
+    3072 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 156 registers, used 1 barriers, 408 bytes cmem[0]
+ptxas info    : Compile time = 2360.515 ms
+ptxas info    : Compiling entry function '_Z18kernelA_walk_batchILi8EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_ii' for 'sm_86'
+ptxas info    : Function properties for _Z18kernelA_walk_batchILi8EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_ii
+    1136 bytes stack frame, 16 bytes spill stores, 8 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 408 bytes cmem[0]
+ptxas info    : Compile time = 2457.481 ms
+ptxas info    : Compiling entry function '_Z11kernelA_soaILi64EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_S4_S4_ii' for 'sm_86'
+ptxas info    : Function properties for _Z11kernelA_soaILi64EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_S4_S4_ii
+    2880 bytes stack frame, 52 bytes spill stores, 64 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers, 424 bytes cmem[0]
+ptxas info    : Compile time = 306.441 ms
+ptxas info    : Compiling entry function '_Z11kernelA_soaILi32EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_S4_S4_ii' for 'sm_86'
+ptxas info    : Function properties for _Z11kernelA_soaILi32EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_S4_S4_ii
+    1696 bytes stack frame, 52 bytes spill stores, 64 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers, 424 bytes cmem[0]
+ptxas info    : Compile time = 251.658 ms
+ptxas info    : Compiling entry function '_Z11kernelA_soaILi24EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_S4_S4_ii' for 'sm_86'
+ptxas info    : Function properties for _Z11kernelA_soaILi24EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_S4_S4_ii
+    1408 bytes stack frame, 52 bytes spill stores, 64 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers, 424 bytes cmem[0]
+ptxas info    : Compile time = 296.163 ms
+ptxas info    : Compiling entry function '_Z11kernelA_soaILi16EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_S4_S4_ii' for 'sm_86'
+ptxas info    : Function properties for _Z11kernelA_soaILi16EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_S4_S4_ii
+    1104 bytes stack frame, 52 bytes spill stores, 64 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers, 424 bytes cmem[0]
+ptxas info    : Compile time = 339.033 ms
+ptxas info    : Compiling entry function '_Z11kernelA_soaILi8EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_S4_S4_ii' for 'sm_86'
+ptxas info    : Function properties for _Z11kernelA_soaILi8EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_S4_S4_ii
+    816 bytes stack frame, 52 bytes spill stores, 64 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers, 424 bytes cmem[0]
+ptxas info    : Compile time = 266.067 ms
+ptxas info    : Compiling entry function '_Z17kernel_aos_to_soaILi64EEvPK8KangarooP9uint256_tS4_i' for 'sm_86'
+ptxas info    : Function properties for _Z17kernel_aos_to_soaILi64EEvPK8KangarooP9uint256_tS4_i
+    64 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 26 registers, used 0 barriers, 380 bytes cmem[0]
+ptxas info    : Compile time = 10.646 ms
+ptxas info    : Compiling entry function '_Z17kernel_aos_to_soaILi32EEvPK8KangarooP9uint256_tS4_i' for 'sm_86'
+ptxas info    : Function properties for _Z17kernel_aos_to_soaILi32EEvPK8KangarooP9uint256_tS4_i
+    64 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 26 registers, used 0 barriers, 380 bytes cmem[0]
+ptxas info    : Compile time = 9.731 ms
+ptxas info    : Compiling entry function '_Z17kernelA_rcstyle32P8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS1_ii' for 'sm_86'
+ptxas info    : Function properties for _Z17kernelA_rcstyle32P8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS1_ii
+    4288 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 127 registers, used 1 barriers, 416 bytes cmem[0]
+ptxas info    : Compile time = 1149.341 ms
+ptxas info    : Compiling entry function '_Z17kernelA_rcstyle24P8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS1_ii' for 'sm_86'
+ptxas info    : Function properties for _Z17kernelA_rcstyle24P8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS1_ii
+    3280 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 127 registers, used 1 barriers, 416 bytes cmem[0]
+ptxas info    : Compile time = 1110.328 ms
+ptxas info    : Compiling entry function '_Z17kernelA_rcstyle16P8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS1_ii' for 'sm_86'
+ptxas info    : Function properties for _Z17kernelA_rcstyle16P8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS1_ii
+    2272 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 122 registers, used 1 barriers, 416 bytes cmem[0]
+ptxas info    : Compile time = 1107.368 ms
+ptxas info    : Compiling entry function '_Z17kernelA_rcstyle12P8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS1_ii' for 'sm_86'
+ptxas info    : Function properties for _Z17kernelA_rcstyle12P8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS1_ii
+    1776 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 122 registers, used 1 barriers, 416 bytes cmem[0]
+ptxas info    : Compile time = 866.620 ms
+ptxas info    : Compiling entry function '_Z16kernelA_rcstyle8P8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS1_ii' for 'sm_86'
+ptxas info    : Function properties for _Z16kernelA_rcstyle8P8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS1_ii
+    1264 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 122 registers, used 1 barriers, 416 bytes cmem[0]
+ptxas info    : Compile time = 969.344 ms
+ptxas info    : Compiling entry function '_Z15kernelA_rcstyleP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS1_ii' for 'sm_86'
+ptxas info    : Function properties for _Z15kernelA_rcstyleP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS1_ii
+    8320 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 122 registers, used 1 barriers, 416 bytes cmem[0]
+ptxas info    : Compile time = 963.798 ms
+ptxas info    : Compiling entry function '_Z15kernelA_regwaveP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS4_ii' for 'sm_86'
+ptxas info    : Function properties for _Z15kernelA_regwaveP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS4_ii
+    664 bytes stack frame, 94 bytes spill stores, 96 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers, 32768 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 645.829 ms
+ptxas info    : Compiling entry function '_Z13kernelA_localILi64EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_ii' for 'sm_86'
+ptxas info    : Function properties for _Z13kernelA_localILi64EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_ii
+    7008 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 141 registers, used 1 barriers, 408 bytes cmem[0]
+ptxas info    : Compile time = 222.137 ms
+ptxas info    : Compiling entry function '_Z13kernelA_localILi32EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_ii' for 'sm_86'
+ptxas info    : Function properties for _Z13kernelA_localILi32EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_ii
+    3776 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 141 registers, used 1 barriers, 408 bytes cmem[0]
+ptxas info    : Compile time = 302.195 ms
+ptxas info    : Compiling entry function '_Z43launch_kangaroo_mega_kernel_batch_streamingILi64EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii' for 'sm_86'
+ptxas info    : Function properties for _Z43launch_kangaroo_mega_kernel_batch_streamingILi64EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii
+    11968 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 114 registers, used 1 barriers, 416 bytes cmem[0]
+ptxas info    : Compile time = 253.595 ms
+ptxas info    : Compiling entry function '_Z43launch_kangaroo_mega_kernel_batch_streamingILi32EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii' for 'sm_86'
+ptxas info    : Function properties for _Z43launch_kangaroo_mega_kernel_batch_streamingILi32EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii
+    6304 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 254 registers, used 1 barriers, 416 bytes cmem[0]
+ptxas info    : Compile time = 1407.487 ms
+ptxas info    : Compiling entry function '_Z43launch_kangaroo_mega_kernel_batch_streamingILi16EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii' for 'sm_86'
+ptxas info    : Function properties for _Z43launch_kangaroo_mega_kernel_batch_streamingILi16EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii
+    3456 bytes stack frame, 56 bytes spill stores, 40 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 416 bytes cmem[0]
+ptxas info    : Compile time = 1090.464 ms
+ptxas info    : Compiling entry function '_Z33launch_kangaroo_mega_kernel_batchILi32EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii' for 'sm_86'
+ptxas info    : Function properties for _Z33launch_kangaroo_mega_kernel_batchILi32EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii
+    7344 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers, 416 bytes cmem[0]
+ptxas info    : Compile time = 2042.341 ms
+ptxas info    : Compiling entry function '_Z33launch_kangaroo_mega_kernel_batchILi16EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii' for 'sm_86'
+ptxas info    : Function properties for _Z33launch_kangaroo_mega_kernel_batchILi16EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii
+    4000 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers, 416 bytes cmem[0]
+ptxas info    : Compile time = 2078.846 ms
+ptxas info    : Compiling entry function '_Z33launch_kangaroo_mega_kernel_batchILi8EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii' for 'sm_86'
+ptxas info    : Function properties for _Z33launch_kangaroo_mega_kernel_batchILi8EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii
+    2528 bytes stack frame, 3364 bytes spill stores, 3996 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers, 416 bytes cmem[0]
+ptxas info    : Compile time = 3070.649 ms
+ptxas info    : Compiling entry function '_Z33launch_kangaroo_mega_kernel_batchILi4EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii' for 'sm_86'
+ptxas info    : Function properties for _Z33launch_kangaroo_mega_kernel_batchILi4EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii
+    1408 bytes stack frame, 1032 bytes spill stores, 1256 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers, 416 bytes cmem[0]
+ptxas info    : Compile time = 913.427 ms
+ptxas info    : Compiling entry function '_Z33launch_kangaroo_mega_kernel_batchILi2EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii' for 'sm_86'
+ptxas info    : Function properties for _Z33launch_kangaroo_mega_kernel_batchILi2EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii
+    928 bytes stack frame, 96 bytes spill stores, 104 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers, 416 bytes cmem[0]
+ptxas info    : Compile time = 301.738 ms
+ptxas info    : Compiling entry function '_Z33launch_kangaroo_mega_kernel_batchILi1EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii' for 'sm_86'
+ptxas info    : Function properties for _Z33launch_kangaroo_mega_kernel_batchILi1EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii
+    688 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 122 registers, used 0 barriers, 416 bytes cmem[0]
+ptxas info    : Compile time = 126.219 ms
+ptxas info    : Compiling entry function '_Z27launch_kangaroo_mega_kernelP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS1_ii' for 'sm_86'
+ptxas info    : Function properties for _Z27launch_kangaroo_mega_kernelP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS1_ii
+    520 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 96 registers, used 0 barriers, 416 bytes cmem[0]
+ptxas info    : Compile time = 86.431 ms
+ptxas info    : Compiling entry function '_Z22verify_solution_kernel9uint256_t14Point_JacobianS0_Pi' for 'sm_86'
+ptxas info    : Function properties for _Z22verify_solution_kernel9uint256_t14Point_JacobianS0_Pi
+    416 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 36 registers, used 0 barriers, 600 bytes cmem[0]
+ptxas info    : Compile time = 14.842 ms
+ptxas info    : Compiling entry function '_Z27brute_force_tame_wild_checkP8KangarooiiPi' for 'sm_86'
+ptxas info    : Function properties for _Z27brute_force_tame_wild_checkP8KangarooiiPi
+    88 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 66 registers, used 0 barriers, 376 bytes cmem[0]
+ptxas info    : Compile time = 109.510 ms
+ptxas info    : Compiling entry function '_Z32verify_kangaroo_walk_consistencyP8Kangaroo14Point_JacobianS1_ii' for 'sm_86'
+ptxas info    : Function properties for _Z32verify_kangaroo_walk_consistencyP8Kangaroo14Point_JacobianS1_ii
+    672 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 57 registers, used 0 barriers, 576 bytes cmem[0]
+ptxas info    : Compile time = 47.175 ms
+ptxas info    : Compiling entry function '_Z22audit_hash_table_typesP12GPUHashTablePiS1_' for 'sm_86'
+ptxas info    : Function properties for _Z22audit_hash_table_typesP12GPUHashTablePiS1_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 14 registers, used 0 barriers, 376 bytes cmem[0]
+ptxas info    : Compile time = 7.071 ms
+ptxas info    : Compiling entry function '_Z28debug_constant_memory_kernelv' for 'sm_86'
+ptxas info    : Function properties for _Z28debug_constant_memory_kernelv
+    24 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 24 registers, used 0 barriers, 352 bytes cmem[0]
+ptxas info    : Compile time = 6.430 ms
+ptxas info    : Function properties for _Z24handle_dp_event_noinlineP12GPUHashTablePiP9uint256_tP13DPExportEntryS1_iiRKS2_S7_PKmhhi
+    224 bytes stack frame, 60 bytes spill stores, 60 bytes spill loads
+ptxas info    : Compile time = 24.798 ms
+ptxas info    : 827 bytes gmem, 49212 bytes cmem[3]
+ptxas info    : Function properties for _ZN50_INTERNAL_6ed6ce7e_19_kangaroo_kernels_cu_c64c852b9field_mulERK9uint256_tS2_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 54.895 ms
+ptxas info    : Function properties for _ZN50_INTERNAL_6ed6ce7e_19_kangaroo_kernels_cu_c64c852b9field_sqrERK9uint256_t
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 30.662 ms
+ptxas info    : Function properties for _ZN50_INTERNAL_6ed6ce7e_19_kangaroo_kernels_cu_c64c852b19device_point_doubleERK14Point_Jacobian
+    208 bytes stack frame, 8 bytes spill stores, 8 bytes spill loads
+ptxas info    : Compile time = 100.909 ms
+ptxas info    : Function properties for _ZN50_INTERNAL_6ed6ce7e_19_kangaroo_kernels_cu_c64c852b16device_point_addERK14Point_JacobianS2_
+    536 bytes stack frame, 8 bytes spill stores, 8 bytes spill loads
+ptxas info    : Compile time = 80.434 ms
+ptxas info    : Function properties for _ZN50_INTERNAL_6ed6ce7e_19_kangaroo_kernels_cu_c64c852b16device_point_mulE9uint256_tRK14Point_Jacobian
+    320 bytes stack frame, 8 bytes spill stores, 8 bytes spill loads
+ptxas info    : Compile time = 107.455 ms
+ptxas info    : Function properties for _ZN50_INTERNAL_6ed6ce7e_19_kangaroo_kernels_cu_c64c852b9field_invERK9uint256_t
+    40 bytes stack frame, 36 bytes spill stores, 36 bytes spill loads
+ptxas info    : Compile time = 201.730 ms
+ptxas info    : Function properties for _ZN50_INTERNAL_6ed6ce7e_19_kangaroo_kernels_cu_c64c852b25device_jacobian_to_affineERK14Point_Jacobian
+    160 bytes stack frame, 60 bytes spill stores, 60 bytes spill loads
+ptxas info    : Compile time = 23.016 ms
+ptxas info    : Function properties for _ZN50_INTERNAL_6ed6ce7e_19_kangaroo_kernels_cu_c64c852b13field_mul_ptxERK9uint256_tS2_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 95.701 ms
+ptxas info    : Compiling entry function '_Z19kernelC_loop_escapeP8KangarooPjP19Point_Device_AffineP9uint256_tPhiS5_S5_ii' for 'sm_89'
+ptxas info    : Function properties for _Z19kernelC_loop_escapeP8KangarooPjP19Point_Device_AffineP9uint256_tPhiS5_S5_ii
+    160 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 90 registers, used 1 barriers, 49152 bytes smem, 424 bytes cmem[0]
+ptxas info    : Compile time = 70.014 ms
+ptxas info    : Compiling entry function '_Z19kernelB_distance_dpP8KangarooPKtPK9uint256_tPKhP12GPUHashTablePiPS3_P13DPExportEntrySA_iiiiS5_PmPj' for 'sm_89'
+ptxas info    : Function properties for _Z19kernelB_distance_dpP8KangarooPKtPK9uint256_tPKhP12GPUHashTablePiPS3_P13DPExportEntrySA_iiiiS5_PmPj
+    208 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 55 registers, used 1 barriers, 16384 bytes smem, 464 bytes cmem[0]
+ptxas info    : Compile time = 97.029 ms
+ptxas info    : Compiling entry function '_Z14kernel_unifiedILi8EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii' for 'sm_89'
+ptxas info    : Function properties for _Z14kernel_unifiedILi8EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii
+    1568 bytes stack frame, 1000 bytes spill stores, 1772 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 416 bytes cmem[0]
+ptxas info    : Compile time = 3147.431 ms
+ptxas info    : Compiling entry function '_Z16kernelA_unified8P8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS1_ii' for 'sm_89'
+ptxas info    : Function properties for _Z16kernelA_unified8P8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS1_ii
+    1872 bytes stack frame, 1436 bytes spill stores, 2544 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 49152 bytes smem, 416 bytes cmem[0]
+ptxas info    : Compile time = 5821.093 ms
+ptxas info    : Compiling entry function '_Z18kernelA_walk_batchILi32EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_ii' for 'sm_89'
+ptxas info    : Function properties for _Z18kernelA_walk_batchILi32EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_ii
+    5792 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 156 registers, used 1 barriers, 408 bytes cmem[0]
+ptxas info    : Compile time = 2147.411 ms
+ptxas info    : Compiling entry function '_Z18kernelA_walk_batchILi24EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_ii' for 'sm_89'
+ptxas info    : Function properties for _Z18kernelA_walk_batchILi24EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_ii
+    4448 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 156 registers, used 1 barriers, 408 bytes cmem[0]
+ptxas info    : Compile time = 2586.005 ms
+ptxas info    : Compiling entry function '_Z18kernelA_walk_batchILi16EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_ii' for 'sm_89'
+ptxas info    : Function properties for _Z18kernelA_walk_batchILi16EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_ii
+    3072 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 156 registers, used 1 barriers, 408 bytes cmem[0]
+ptxas info    : Compile time = 2272.446 ms
+ptxas info    : Compiling entry function '_Z18kernelA_walk_batchILi8EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_ii' for 'sm_89'
+ptxas info    : Function properties for _Z18kernelA_walk_batchILi8EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_ii
+    1136 bytes stack frame, 16 bytes spill stores, 8 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 408 bytes cmem[0]
+ptxas info    : Compile time = 2539.178 ms
+ptxas info    : Compiling entry function '_Z11kernelA_soaILi64EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_S4_S4_ii' for 'sm_89'
+ptxas info    : Function properties for _Z11kernelA_soaILi64EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_S4_S4_ii
+    2880 bytes stack frame, 52 bytes spill stores, 64 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers, 424 bytes cmem[0]
+ptxas info    : Compile time = 342.160 ms
+ptxas info    : Compiling entry function '_Z11kernelA_soaILi32EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_S4_S4_ii' for 'sm_89'
+ptxas info    : Function properties for _Z11kernelA_soaILi32EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_S4_S4_ii
+    1696 bytes stack frame, 52 bytes spill stores, 64 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers, 424 bytes cmem[0]
+ptxas info    : Compile time = 286.871 ms
+ptxas info    : Compiling entry function '_Z11kernelA_soaILi24EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_S4_S4_ii' for 'sm_89'
+ptxas info    : Function properties for _Z11kernelA_soaILi24EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_S4_S4_ii
+    1408 bytes stack frame, 52 bytes spill stores, 64 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers, 424 bytes cmem[0]
+ptxas info    : Compile time = 279.994 ms
+ptxas info    : Compiling entry function '_Z11kernelA_soaILi16EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_S4_S4_ii' for 'sm_89'
+ptxas info    : Function properties for _Z11kernelA_soaILi16EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_S4_S4_ii
+    1104 bytes stack frame, 52 bytes spill stores, 64 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers, 424 bytes cmem[0]
+ptxas info    : Compile time = 321.450 ms
+ptxas info    : Compiling entry function '_Z11kernelA_soaILi8EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_S4_S4_ii' for 'sm_89'
+ptxas info    : Function properties for _Z11kernelA_soaILi8EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_S4_S4_ii
+    816 bytes stack frame, 52 bytes spill stores, 64 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers, 424 bytes cmem[0]
+ptxas info    : Compile time = 291.873 ms
+ptxas info    : Compiling entry function '_Z17kernel_aos_to_soaILi64EEvPK8KangarooP9uint256_tS4_i' for 'sm_89'
+ptxas info    : Function properties for _Z17kernel_aos_to_soaILi64EEvPK8KangarooP9uint256_tS4_i
+    64 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 26 registers, used 0 barriers, 380 bytes cmem[0]
+ptxas info    : Compile time = 9.917 ms
+ptxas info    : Compiling entry function '_Z17kernel_aos_to_soaILi32EEvPK8KangarooP9uint256_tS4_i' for 'sm_89'
+ptxas info    : Function properties for _Z17kernel_aos_to_soaILi32EEvPK8KangarooP9uint256_tS4_i
+    64 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 26 registers, used 0 barriers, 380 bytes cmem[0]
+ptxas info    : Compile time = 11.525 ms
+ptxas info    : Compiling entry function '_Z17kernelA_rcstyle32P8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS1_ii' for 'sm_89'
+ptxas info    : Function properties for _Z17kernelA_rcstyle32P8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS1_ii
+    4288 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 127 registers, used 1 barriers, 416 bytes cmem[0]
+ptxas info    : Compile time = 1023.391 ms
+ptxas info    : Compiling entry function '_Z17kernelA_rcstyle24P8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS1_ii' for 'sm_89'
+ptxas info    : Function properties for _Z17kernelA_rcstyle24P8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS1_ii
+    3280 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 127 registers, used 1 barriers, 416 bytes cmem[0]
+ptxas info    : Compile time = 925.240 ms
+ptxas info    : Compiling entry function '_Z17kernelA_rcstyle16P8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS1_ii' for 'sm_89'
+ptxas info    : Function properties for _Z17kernelA_rcstyle16P8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS1_ii
+    2272 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 122 registers, used 1 barriers, 416 bytes cmem[0]
+ptxas info    : Compile time = 1061.541 ms
+ptxas info    : Compiling entry function '_Z17kernelA_rcstyle12P8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS1_ii' for 'sm_89'
+ptxas info    : Function properties for _Z17kernelA_rcstyle12P8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS1_ii
+    1776 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 122 registers, used 1 barriers, 416 bytes cmem[0]
+ptxas info    : Compile time = 1089.328 ms
+ptxas info    : Compiling entry function '_Z16kernelA_rcstyle8P8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS1_ii' for 'sm_89'
+ptxas info    : Function properties for _Z16kernelA_rcstyle8P8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS1_ii
+    1264 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 122 registers, used 1 barriers, 416 bytes cmem[0]
+ptxas info    : Compile time = 1175.779 ms
+ptxas info    : Compiling entry function '_Z15kernelA_rcstyleP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS1_ii' for 'sm_89'
+ptxas info    : Function properties for _Z15kernelA_rcstyleP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS1_ii
+    8320 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 122 registers, used 1 barriers, 416 bytes cmem[0]
+ptxas info    : Compile time = 1090.442 ms
+ptxas info    : Compiling entry function '_Z15kernelA_regwaveP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS4_ii' for 'sm_89'
+ptxas info    : Function properties for _Z15kernelA_regwaveP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS4_ii
+    664 bytes stack frame, 94 bytes spill stores, 96 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers, 32768 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 620.520 ms
+ptxas info    : Compiling entry function '_Z13kernelA_localILi64EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_ii' for 'sm_89'
+ptxas info    : Function properties for _Z13kernelA_localILi64EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_ii
+    7008 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 141 registers, used 1 barriers, 408 bytes cmem[0]
+ptxas info    : Compile time = 324.810 ms
+ptxas info    : Compiling entry function '_Z13kernelA_localILi32EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_ii' for 'sm_89'
+ptxas info    : Function properties for _Z13kernelA_localILi32EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_ii
+    3776 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 141 registers, used 1 barriers, 408 bytes cmem[0]
+ptxas info    : Compile time = 308.461 ms
+ptxas info    : Compiling entry function '_Z43launch_kangaroo_mega_kernel_batch_streamingILi64EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii' for 'sm_89'
+ptxas info    : Function properties for _Z43launch_kangaroo_mega_kernel_batch_streamingILi64EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii
+    11968 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 114 registers, used 1 barriers, 416 bytes cmem[0]
+ptxas info    : Compile time = 264.739 ms
+ptxas info    : Compiling entry function '_Z43launch_kangaroo_mega_kernel_batch_streamingILi32EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii' for 'sm_89'
+ptxas info    : Function properties for _Z43launch_kangaroo_mega_kernel_batch_streamingILi32EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii
+    6304 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 254 registers, used 1 barriers, 416 bytes cmem[0]
+ptxas info    : Compile time = 1502.506 ms
+ptxas info    : Compiling entry function '_Z43launch_kangaroo_mega_kernel_batch_streamingILi16EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii' for 'sm_89'
+ptxas info    : Function properties for _Z43launch_kangaroo_mega_kernel_batch_streamingILi16EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii
+    3456 bytes stack frame, 56 bytes spill stores, 40 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 416 bytes cmem[0]
+ptxas info    : Compile time = 973.654 ms
+ptxas info    : Compiling entry function '_Z33launch_kangaroo_mega_kernel_batchILi32EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii' for 'sm_89'
+ptxas info    : Function properties for _Z33launch_kangaroo_mega_kernel_batchILi32EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii
+    7344 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers, 416 bytes cmem[0]
+ptxas info    : Compile time = 2325.823 ms
+ptxas info    : Compiling entry function '_Z33launch_kangaroo_mega_kernel_batchILi16EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii' for 'sm_89'
+ptxas info    : Function properties for _Z33launch_kangaroo_mega_kernel_batchILi16EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii
+    4000 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers, 416 bytes cmem[0]
+ptxas info    : Compile time = 2616.724 ms
+ptxas info    : Compiling entry function '_Z33launch_kangaroo_mega_kernel_batchILi8EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii' for 'sm_89'
+ptxas info    : Function properties for _Z33launch_kangaroo_mega_kernel_batchILi8EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii
+    2528 bytes stack frame, 3364 bytes spill stores, 3996 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers, 416 bytes cmem[0]
+ptxas info    : Compile time = 3351.098 ms
+ptxas info    : Compiling entry function '_Z33launch_kangaroo_mega_kernel_batchILi4EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii' for 'sm_89'
+ptxas info    : Function properties for _Z33launch_kangaroo_mega_kernel_batchILi4EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii
+    1408 bytes stack frame, 1032 bytes spill stores, 1256 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers, 416 bytes cmem[0]
+ptxas info    : Compile time = 1315.217 ms
+ptxas info    : Compiling entry function '_Z33launch_kangaroo_mega_kernel_batchILi2EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii' for 'sm_89'
+ptxas info    : Function properties for _Z33launch_kangaroo_mega_kernel_batchILi2EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii
+    928 bytes stack frame, 96 bytes spill stores, 104 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers, 416 bytes cmem[0]
+ptxas info    : Compile time = 513.884 ms
+ptxas info    : Compiling entry function '_Z33launch_kangaroo_mega_kernel_batchILi1EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii' for 'sm_89'
+ptxas info    : Function properties for _Z33launch_kangaroo_mega_kernel_batchILi1EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii
+    688 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 122 registers, used 0 barriers, 416 bytes cmem[0]
+ptxas info    : Compile time = 138.750 ms
+ptxas info    : Compiling entry function '_Z27launch_kangaroo_mega_kernelP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS1_ii' for 'sm_89'
+ptxas info    : Function properties for _Z27launch_kangaroo_mega_kernelP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS1_ii
+    520 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 96 registers, used 0 barriers, 416 bytes cmem[0]
+ptxas info    : Compile time = 116.403 ms
+ptxas info    : Compiling entry function '_Z22verify_solution_kernel9uint256_t14Point_JacobianS0_Pi' for 'sm_89'
+ptxas info    : Function properties for _Z22verify_solution_kernel9uint256_t14Point_JacobianS0_Pi
+    416 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 36 registers, used 0 barriers, 600 bytes cmem[0]
+ptxas info    : Compile time = 15.070 ms
+ptxas info    : Compiling entry function '_Z27brute_force_tame_wild_checkP8KangarooiiPi' for 'sm_89'
+ptxas info    : Function properties for _Z27brute_force_tame_wild_checkP8KangarooiiPi
+    88 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 66 registers, used 0 barriers, 376 bytes cmem[0]
+ptxas info    : Compile time = 200.801 ms
+ptxas info    : Compiling entry function '_Z32verify_kangaroo_walk_consistencyP8Kangaroo14Point_JacobianS1_ii' for 'sm_89'
+ptxas info    : Function properties for _Z32verify_kangaroo_walk_consistencyP8Kangaroo14Point_JacobianS1_ii
+    672 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 57 registers, used 0 barriers, 576 bytes cmem[0]
+ptxas info    : Compile time = 63.298 ms
+ptxas info    : Compiling entry function '_Z22audit_hash_table_typesP12GPUHashTablePiS1_' for 'sm_89'
+ptxas info    : Function properties for _Z22audit_hash_table_typesP12GPUHashTablePiS1_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 14 registers, used 0 barriers, 376 bytes cmem[0]
+ptxas info    : Compile time = 11.701 ms
+ptxas info    : Compiling entry function '_Z28debug_constant_memory_kernelv' for 'sm_89'
+ptxas info    : Function properties for _Z28debug_constant_memory_kernelv
+    24 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 24 registers, used 0 barriers, 352 bytes cmem[0]
+ptxas info    : Compile time = 13.403 ms
+ptxas info    : Function properties for _Z24handle_dp_event_noinlineP12GPUHashTablePiP9uint256_tP13DPExportEntryS1_iiRKS2_S7_PKmhhi
+    224 bytes stack frame, 60 bytes spill stores, 60 bytes spill loads
+ptxas info    : Compile time = 26.500 ms
+ptxas info    : 827 bytes gmem
+ptxas info    : Function properties for _ZN50_INTERNAL_6ed6ce7e_19_kangaroo_kernels_cu_c64c852b9field_mulERK9uint256_tS2_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 46.986 ms
+ptxas info    : Function properties for _ZN50_INTERNAL_6ed6ce7e_19_kangaroo_kernels_cu_c64c852b9field_sqrERK9uint256_t
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 28.915 ms
+ptxas info    : Function properties for _ZN50_INTERNAL_6ed6ce7e_19_kangaroo_kernels_cu_c64c852b19device_point_doubleERK14Point_Jacobian
+    208 bytes stack frame, 8 bytes spill stores, 8 bytes spill loads
+ptxas info    : Compile time = 67.139 ms
+ptxas info    : Function properties for _ZN50_INTERNAL_6ed6ce7e_19_kangaroo_kernels_cu_c64c852b16device_point_addERK14Point_JacobianS2_
+    568 bytes stack frame, 28 bytes spill stores, 28 bytes spill loads
+ptxas info    : Compile time = 64.649 ms
+ptxas info    : Function properties for _ZN50_INTERNAL_6ed6ce7e_19_kangaroo_kernels_cu_c64c852b16device_point_mulE9uint256_tRK14Point_Jacobian
+    328 bytes stack frame, 8 bytes spill stores, 8 bytes spill loads
+ptxas info    : Compile time = 87.185 ms
+ptxas info    : Function properties for _ZN50_INTERNAL_6ed6ce7e_19_kangaroo_kernels_cu_c64c852b9field_invERK9uint256_t
+    40 bytes stack frame, 36 bytes spill stores, 36 bytes spill loads
+ptxas info    : Compile time = 202.687 ms
+ptxas info    : Function properties for _ZN50_INTERNAL_6ed6ce7e_19_kangaroo_kernels_cu_c64c852b25device_jacobian_to_affineERK14Point_Jacobian
+    160 bytes stack frame, 64 bytes spill stores, 64 bytes spill loads
+ptxas info    : Compile time = 18.031 ms
+ptxas info    : Function properties for _ZN50_INTERNAL_6ed6ce7e_19_kangaroo_kernels_cu_c64c852b13field_mul_ptxERK9uint256_tS2_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 43.036 ms
+ptxas info    : Compiling entry function '_Z19kernelC_loop_escapeP8KangarooPjP19Point_Device_AffineP9uint256_tPhiS5_S5_ii' for 'sm_120'
+ptxas info    : Function properties for _Z19kernelC_loop_escapeP8KangarooPjP19Point_Device_AffineP9uint256_tPhiS5_S5_ii
+    160 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 120 registers, used 1 barriers, 49152 bytes smem
+ptxas info    : Compile time = 77.744 ms
+ptxas info    : Compiling entry function '_Z19kernelB_distance_dpP8KangarooPKtPK9uint256_tPKhP12GPUHashTablePiPS3_P13DPExportEntrySA_iiiiS5_PmPj' for 'sm_120'
+ptxas info    : Function properties for _Z19kernelB_distance_dpP8KangarooPKtPK9uint256_tPKhP12GPUHashTablePiPS3_P13DPExportEntrySA_iiiiS5_PmPj
+    208 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 80 registers, used 1 barriers, 16384 bytes smem
+ptxas info    : Compile time = 117.328 ms
+ptxas info    : Compiling entry function '_Z14kernel_unifiedILi8EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii' for 'sm_120'
+ptxas info    : Function properties for _Z14kernel_unifiedILi8EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii
+    1568 bytes stack frame, 1352 bytes spill stores, 480 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers
+ptxas info    : Compile time = 2584.340 ms
+ptxas info    : Compiling entry function '_Z16kernelA_unified8P8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS1_ii' for 'sm_120'
+ptxas info    : Function properties for _Z16kernelA_unified8P8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS1_ii
+    1824 bytes stack frame, 1984 bytes spill stores, 1160 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 49152 bytes smem
+ptxas info    : Compile time = 4454.591 ms
+ptxas info    : Compiling entry function '_Z18kernelA_walk_batchILi32EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_ii' for 'sm_120'
+ptxas info    : Function properties for _Z18kernelA_walk_batchILi32EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_ii
+    5792 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 174 registers, used 1 barriers
+ptxas info    : Compile time = 1957.540 ms
+ptxas info    : Compiling entry function '_Z18kernelA_walk_batchILi24EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_ii' for 'sm_120'
+ptxas info    : Function properties for _Z18kernelA_walk_batchILi24EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_ii
+    4448 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 174 registers, used 1 barriers
+ptxas info    : Compile time = 2224.230 ms
+ptxas info    : Compiling entry function '_Z18kernelA_walk_batchILi16EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_ii' for 'sm_120'
+ptxas info    : Function properties for _Z18kernelA_walk_batchILi16EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_ii
+    3072 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 174 registers, used 1 barriers
+ptxas info    : Compile time = 2325.541 ms
+ptxas info    : Compiling entry function '_Z18kernelA_walk_batchILi8EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_ii' for 'sm_120'
+ptxas info    : Function properties for _Z18kernelA_walk_batchILi8EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_ii
+    1152 bytes stack frame, 28 bytes spill stores, 20 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers
+ptxas info    : Compile time = 2036.712 ms
+ptxas info    : Compiling entry function '_Z11kernelA_soaILi64EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_S4_S4_ii' for 'sm_120'
+ptxas info    : Function properties for _Z11kernelA_soaILi64EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_S4_S4_ii
+    2896 bytes stack frame, 40 bytes spill stores, 40 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers
+ptxas info    : Compile time = 319.934 ms
+ptxas info    : Compiling entry function '_Z11kernelA_soaILi32EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_S4_S4_ii' for 'sm_120'
+ptxas info    : Function properties for _Z11kernelA_soaILi32EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_S4_S4_ii
+    1712 bytes stack frame, 40 bytes spill stores, 40 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers
+ptxas info    : Compile time = 285.216 ms
+ptxas info    : Compiling entry function '_Z11kernelA_soaILi24EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_S4_S4_ii' for 'sm_120'
+ptxas info    : Function properties for _Z11kernelA_soaILi24EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_S4_S4_ii
+    1424 bytes stack frame, 40 bytes spill stores, 40 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers
+ptxas info    : Compile time = 222.479 ms
+ptxas info    : Compiling entry function '_Z11kernelA_soaILi16EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_S4_S4_ii' for 'sm_120'
+ptxas info    : Function properties for _Z11kernelA_soaILi16EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_S4_S4_ii
+    1120 bytes stack frame, 40 bytes spill stores, 40 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers
+ptxas info    : Compile time = 238.792 ms
+ptxas info    : Compiling entry function '_Z11kernelA_soaILi8EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_S4_S4_ii' for 'sm_120'
+ptxas info    : Function properties for _Z11kernelA_soaILi8EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_S4_S4_ii
+    832 bytes stack frame, 40 bytes spill stores, 40 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers
+ptxas info    : Compile time = 196.682 ms
+ptxas info    : Compiling entry function '_Z17kernel_aos_to_soaILi64EEvPK8KangarooP9uint256_tS4_i' for 'sm_120'
+ptxas info    : Function properties for _Z17kernel_aos_to_soaILi64EEvPK8KangarooP9uint256_tS4_i
+    64 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 28 registers, used 0 barriers
+ptxas info    : Compile time = 27.045 ms
+ptxas info    : Compiling entry function '_Z17kernel_aos_to_soaILi32EEvPK8KangarooP9uint256_tS4_i' for 'sm_120'
+ptxas info    : Function properties for _Z17kernel_aos_to_soaILi32EEvPK8KangarooP9uint256_tS4_i
+    64 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 28 registers, used 0 barriers
+ptxas info    : Compile time = 32.595 ms
+ptxas info    : Compiling entry function '_Z17kernelA_rcstyle32P8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS1_ii' for 'sm_120'
+ptxas info    : Function properties for _Z17kernelA_rcstyle32P8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS1_ii
+    4288 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 194 registers, used 1 barriers
+ptxas info    : Compile time = 1115.937 ms
+ptxas info    : Compiling entry function '_Z17kernelA_rcstyle24P8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS1_ii' for 'sm_120'
+ptxas info    : Function properties for _Z17kernelA_rcstyle24P8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS1_ii
+    3280 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 194 registers, used 1 barriers
+ptxas info    : Compile time = 963.918 ms
+ptxas info    : Compiling entry function '_Z17kernelA_rcstyle16P8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS1_ii' for 'sm_120'
+ptxas info    : Function properties for _Z17kernelA_rcstyle16P8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS1_ii
+    2272 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers
+ptxas info    : Compile time = 954.276 ms
+ptxas info    : Compiling entry function '_Z17kernelA_rcstyle12P8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS1_ii' for 'sm_120'
+ptxas info    : Function properties for _Z17kernelA_rcstyle12P8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS1_ii
+    1776 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers
+ptxas info    : Compile time = 1166.893 ms
+ptxas info    : Compiling entry function '_Z16kernelA_rcstyle8P8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS1_ii' for 'sm_120'
+ptxas info    : Function properties for _Z16kernelA_rcstyle8P8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS1_ii
+    1264 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers
+ptxas info    : Compile time = 1041.318 ms
+ptxas info    : Compiling entry function '_Z15kernelA_rcstyleP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS1_ii' for 'sm_120'
+ptxas info    : Function properties for _Z15kernelA_rcstyleP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS1_ii
+    8320 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers
+ptxas info    : Compile time = 1238.861 ms
+ptxas info    : Compiling entry function '_Z15kernelA_regwaveP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS4_ii' for 'sm_120'
+ptxas info    : Function properties for _Z15kernelA_regwaveP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS4_ii
+    656 bytes stack frame, 64 bytes spill stores, 48 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers, 32768 bytes smem
+ptxas info    : Compile time = 311.490 ms
+ptxas info    : Compiling entry function '_Z13kernelA_localILi64EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_ii' for 'sm_120'
+ptxas info    : Function properties for _Z13kernelA_localILi64EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_ii
+    7008 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 184 registers, used 1 barriers
+ptxas info    : Compile time = 279.015 ms
+ptxas info    : Compiling entry function '_Z13kernelA_localILi32EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_ii' for 'sm_120'
+ptxas info    : Function properties for _Z13kernelA_localILi32EEvP8KangarooPtP9uint256_tPhPK19Point_Device_AffineS5_ii
+    3776 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 184 registers, used 1 barriers
+ptxas info    : Compile time = 298.301 ms
+ptxas info    : Compiling entry function '_Z43launch_kangaroo_mega_kernel_batch_streamingILi64EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii' for 'sm_120'
+ptxas info    : Function properties for _Z43launch_kangaroo_mega_kernel_batch_streamingILi64EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii
+    12208 bytes stack frame, 464 bytes spill stores, 232 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers
+ptxas info    : Compile time = 2991.728 ms
+ptxas info    : Compiling entry function '_Z43launch_kangaroo_mega_kernel_batch_streamingILi32EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii' for 'sm_120'
+ptxas info    : Function properties for _Z43launch_kangaroo_mega_kernel_batch_streamingILi32EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii
+    6288 bytes stack frame, 216 bytes spill stores, 108 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers
+ptxas info    : Compile time = 2306.928 ms
+ptxas info    : Compiling entry function '_Z43launch_kangaroo_mega_kernel_batch_streamingILi16EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii' for 'sm_120'
+ptxas info    : Function properties for _Z43launch_kangaroo_mega_kernel_batch_streamingILi16EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii
+    3456 bytes stack frame, 80 bytes spill stores, 40 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers
+ptxas info    : Compile time = 1069.194 ms
+ptxas info    : Compiling entry function '_Z33launch_kangaroo_mega_kernel_batchILi32EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii' for 'sm_120'
+ptxas info    : Function properties for _Z33launch_kangaroo_mega_kernel_batchILi32EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii
+    7344 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers
+ptxas info    : Compile time = 2361.387 ms
+ptxas info    : Compiling entry function '_Z33launch_kangaroo_mega_kernel_batchILi16EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii' for 'sm_120'
+ptxas info    : Function properties for _Z33launch_kangaroo_mega_kernel_batchILi16EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii
+    4000 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers
+ptxas info    : Compile time = 2354.644 ms
+ptxas info    : Compiling entry function '_Z33launch_kangaroo_mega_kernel_batchILi8EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii' for 'sm_120'
+ptxas info    : Function properties for _Z33launch_kangaroo_mega_kernel_batchILi8EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii
+    2096 bytes stack frame, 2588 bytes spill stores, 1964 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers
+ptxas info    : Compile time = 2981.891 ms
+ptxas info    : Compiling entry function '_Z33launch_kangaroo_mega_kernel_batchILi4EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii' for 'sm_120'
+ptxas info    : Function properties for _Z33launch_kangaroo_mega_kernel_batchILi4EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii
+    1312 bytes stack frame, 940 bytes spill stores, 748 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers
+ptxas info    : Compile time = 1020.469 ms
+ptxas info    : Compiling entry function '_Z33launch_kangaroo_mega_kernel_batchILi2EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii' for 'sm_120'
+ptxas info    : Function properties for _Z33launch_kangaroo_mega_kernel_batchILi2EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii
+    944 bytes stack frame, 204 bytes spill stores, 208 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers
+ptxas info    : Compile time = 473.501 ms
+ptxas info    : Compiling entry function '_Z33launch_kangaroo_mega_kernel_batchILi1EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii' for 'sm_120'
+ptxas info    : Function properties for _Z33launch_kangaroo_mega_kernel_batchILi1EEvP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS2_ii
+    704 bytes stack frame, 16 bytes spill stores, 16 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers
+ptxas info    : Compile time = 203.433 ms
+ptxas info    : Compiling entry function '_Z27launch_kangaroo_mega_kernelP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS1_ii' for 'sm_120'
+ptxas info    : Function properties for _Z27launch_kangaroo_mega_kernelP8KangarooPiP9uint256_tP12GPUHashTableiiP13DPExportEntryS1_ii
+    544 bytes stack frame, 20 bytes spill stores, 20 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers
+ptxas info    : Compile time = 95.449 ms
+ptxas info    : Compiling entry function '_Z22verify_solution_kernel9uint256_t14Point_JacobianS0_Pi' for 'sm_120'
+ptxas info    : Function properties for _Z22verify_solution_kernel9uint256_t14Point_JacobianS0_Pi
+    416 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 42 registers, used 0 barriers
+ptxas info    : Compile time = 19.905 ms
+ptxas info    : Compiling entry function '_Z27brute_force_tame_wild_checkP8KangarooiiPi' for 'sm_120'
+ptxas info    : Function properties for _Z27brute_force_tame_wild_checkP8KangarooiiPi
+    96 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 66 registers, used 0 barriers
+ptxas info    : Compile time = 89.051 ms
+ptxas info    : Compiling entry function '_Z32verify_kangaroo_walk_consistencyP8Kangaroo14Point_JacobianS1_ii' for 'sm_120'
+ptxas info    : Function properties for _Z32verify_kangaroo_walk_consistencyP8Kangaroo14Point_JacobianS1_ii
+    672 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 0 barriers
+ptxas info    : Compile time = 66.106 ms
+ptxas info    : Compiling entry function '_Z22audit_hash_table_typesP12GPUHashTablePiS1_' for 'sm_120'
+ptxas info    : Function properties for _Z22audit_hash_table_typesP12GPUHashTablePiS1_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 14 registers, used 0 barriers
+ptxas info    : Compile time = 17.759 ms
+ptxas info    : Compiling entry function '_Z28debug_constant_memory_kernelv' for 'sm_120'
+ptxas info    : Function properties for _Z28debug_constant_memory_kernelv
+    24 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 24 registers, used 0 barriers
+ptxas info    : Compile time = 10.615 ms
+ptxas info    : Function properties for _Z24handle_dp_event_noinlineP12GPUHashTablePiP9uint256_tP13DPExportEntryS1_iiRKS2_S7_PKmhhi
+    216 bytes stack frame, 56 bytes spill stores, 56 bytes spill loads
+ptxas info    : Compile time = 43.453 ms
+/usr/local/cuda-13.1/bin/nvcc -std=c++17 -O3 -rdc=true --ptxas-options=-v -I./include -I./kernels -gencode arch=compute_86,code=sm_86 -gencode arch=compute_89,code=sm_89 -gencode arch=compute_120,code=sm_120 -gencode arch=compute_120,code=compute_120 main.o kernels/kangaroo_kernels.o kernels/secp256k1_params.o kernels/occupancy_utils.o kernels/info_progress.o kernels/kangaroo_hash.o kernels/kangaroo_init.o kernels/kangaroo_jumps.o kernels/kangaroo_tame_seeds.o kernels/tests.o kernels/kangaroo_init_wt_decorrelation.o src/config_parser.o src/cpu_ecc_jacobian.o src/secp256k1_params_host.o src/cpu_uint256_math.o src/main_helpers.o src/hex_utils.o src/cpu_api.o src/info_range.o src/info_config.o src/info_performance.o src/elliptic_curve.o src/tests.o src/kangaroo_stride.o src/uint256_utils.o src/cpu_hash_table.o src/multi_gpu.o src/checkpoint.o src/dp_auto.o -L/usr/local/cuda-13.1/lib64 -lcudart /usr/lib/x86_64-linux-gnu/libsecp256k1.a -lnvidia-ml -o lightspeed_core
+
+>>> Compilazione completata: creato 'lightspeed_core' <<<
+

@@ -1,0 +1,33 @@
+# Lightspeed - END-TO-END SELF TEST (48-bit, known answer)
+#
+# Ground truth private key: db22d0e56040
+# The solver MUST print exactly this key in success.txt.
+# Any other output means the collision -> key pipeline is still broken.
+#
+# This config validates the full chain: walk -> DP -> hash insert ->
+# cross-type collision -> GLV/symmetry resolution -> k*G verification.
+# It does NOT exercise distances above 2^128 (the range is too small);
+# that path is covered deterministically by [HT_SELFTEST] at startup.
+
+START_RANGE=0000000000000000000000000000000000000000000000000000800000000000
+END_RANGE=0000000000000000000000000000000000000000000000000000ffffffffffff
+PUBLIC_KEY=023bb2754a7735f2923135f12ec3e70e517bf539b7bbb20e0c510cf20b35aedb72
+
+KANGAROOS_PER_THREAD=16
+BLOCK_SIZE=256
+NUM_BLOCKS=0
+SM_COUNT=0
+
+TAME_SEEDS=0
+WILD_KANGAROOS=0
+
+MAX_HOPS=8192
+DP_MODULUS=1024
+HASH_CAPACITY=8388608
+JUMP_TABLE_SIZE=256
+JUMP_TABLE_SEED=12345
+STEPS_PER_CYCLE=1024
+CONVERSION_AFFINE=1
+LOG_N_ROUND=1
+DP_CHECK_INTERVAL=1
+CHECKPOINT_INTERVAL=0

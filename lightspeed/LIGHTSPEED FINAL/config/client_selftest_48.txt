@@ -1,0 +1,16 @@
+# Client for the 48-bit network self test. Range, public key, DP modulus, jump
+# Small herd on purpose: a 47-bit range needs ~2^23 hops, not the 19M-kangaroo herd the auto-sizer
+# would pick for a 3080. DP_MODULUS/MAX_HOPS in the server config keep DPs/round below the
+# 262144-slot export buffer.
+# table and MAX_HOPS all come from the server; only machine-local settings live here.
+SERVER_ADDRESS=127.0.0.1:19800
+NET_BATCH_SIZE=4096
+BLOCK_SIZE=256
+NUM_BLOCKS=0
+SM_COUNT=0
+TAME_SEEDS=16384
+WILD_KANGAROOS=32768
+HASH_CAPACITY=8388608
+CONVERSION_AFFINE=1
+LOG_N_ROUND=1
+CHECKPOINT_INTERVAL=0

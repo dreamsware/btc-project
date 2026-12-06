@@ -1,0 +1,75 @@
+/usr/local/cuda-13.1/bin/nvcc -std=c++17 -O3 -rdc=true --ptxas-options=-v -I./include -I./kernels -gencode arch=compute_86,code=sm_86 -gencode arch=compute_89,code=sm_89 -gencode arch=compute_120,code=sm_120 -gencode arch=compute_120,code=compute_120 -c main.cu -o main.o
+main.cu(1973): warning #1650-D: result of call is not used
+                      secp256k1_ec_pubkey_negate(vctx, &mid_G);
+                      ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+main.cu(2032): warning #1650-D: result of call is not used
+                      if (dist_neg) secp256k1_ec_pubkey_negate(vctx, &dG);
+                                    ^
+
+main.cu(2046): warning #1650-D: result of call is not used
+                      if (inv) secp256k1_ec_pubkey_negate(vctx, &expected_pk);
+                               ^
+
+main.cu(1973): warning #1650-D: result of call is not used
+                      secp256k1_ec_pubkey_negate(vctx, &mid_G);
+                      ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+main.cu(2032): warning #1650-D: result of call is not used
+                      if (dist_neg) secp256k1_ec_pubkey_negate(vctx, &dG);
+                                    ^
+
+main.cu(2046): warning #1650-D: result of call is not used
+                      if (inv) secp256k1_ec_pubkey_negate(vctx, &expected_pk);
+                               ^
+
+ptxas info    : 0 bytes gmem
+main.cu(1973): warning #1650-D: result of call is not used
+                      secp256k1_ec_pubkey_negate(vctx, &mid_G);
+                      ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+main.cu(2032): warning #1650-D: result of call is not used
+                      if (dist_neg) secp256k1_ec_pubkey_negate(vctx, &dG);
+                                    ^
+
+main.cu(2046): warning #1650-D: result of call is not used
+                      if (inv) secp256k1_ec_pubkey_negate(vctx, &expected_pk);
+                               ^
+
+ptxas info    : 0 bytes gmem
+main.cu(1973): warning #1650-D: result of call is not used
+                      secp256k1_ec_pubkey_negate(vctx, &mid_G);
+                      ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+main.cu(2032): warning #1650-D: result of call is not used
+                      if (dist_neg) secp256k1_ec_pubkey_negate(vctx, &dG);
+                                    ^
+
+main.cu(2046): warning #1650-D: result of call is not used
+                      if (inv) secp256k1_ec_pubkey_negate(vctx, &expected_pk);
+                               ^
+
+ptxas info    : 0 bytes gmem
+main.cu: In function ‘int main(int, char**)’:
+main.cu:1973:27: warning: ignoring return value of ‘int secp256k1_ec_pubkey_negate(const secp256k1_context*, secp256k1_pubkey*)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 1973 |                     secp256k1_ec_pubkey_negate(vctx, &mid_G);
+      |                     ~~~~~~^~~~~~~~~~~~~~
+main.cu: In lambda function:
+main.cu:2032:43: warning: ignoring return value of ‘int secp256k1_ec_pubkey_negate(const secp256k1_context*, secp256k1_pubkey*)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 2032 |                     if (dist_neg) secp256k1_ec_pubkey_negate(vctx, &dG);
+      |                     ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~
+main.cu:2046:38: warning: ignoring return value of ‘int secp256k1_ec_pubkey_negate(const secp256k1_context*, secp256k1_pubkey*)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 2046 |                     if (inv) secp256k1_ec_pubkey_negate(vctx, &expected_pk);
+      |                     ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~
+/usr/local/cuda-13.1/bin/nvcc -std=c++17 -O3 -rdc=true --ptxas-options=-v -I./include -I./kernels -gencode arch=compute_86,code=sm_86 -gencode arch=compute_89,code=sm_89 -gencode arch=compute_120,code=sm_120 -gencode arch=compute_120,code=compute_120 main.o kernels/kangaroo_kernels.o kernels/secp256k1_params.o kernels/occupancy_utils.o kernels/info_progress.o kernels/kangaroo_hash.o kernels/kangaroo_init.o kernels/kangaroo_jumps.o kernels/kangaroo_tame_seeds.o kernels/tests.o kernels/kangaroo_init_wt_decorrelation.o src/config_parser.o src/cpu_ecc_jacobian.o src/secp256k1_params_host.o src/cpu_uint256_math.o src/main_helpers.o src/hex_utils.o src/cpu_api.o src/info_range.o src/info_config.o src/info_performance.o src/elliptic_curve.o src/tests.o src/kangaroo_stride.o src/uint256_utils.o src/cpu_hash_table.o src/multi_gpu.o src/checkpoint.o src/dp_auto.o -L/usr/local/cuda-13.1/lib64 -lcudart /usr/lib/x86_64-linux-gnu/libsecp256k1.a -lnvidia-ml -o lightspeed_core
+
+>>> Compilazione completata: creato 'lightspeed_core' <<<
+

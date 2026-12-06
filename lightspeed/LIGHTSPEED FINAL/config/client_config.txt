@@ -1,0 +1,16 @@
+# CLIENT config template. Range, public key, DP modulus, jump table and MAX_HOPS
+# all come from the server; only machine-local settings live here.
+# Set SERVER_ADDRESS to host:port of the machine running ./lightspeed-server.
+SERVER_ADDRESS=127.0.0.1:19800
+NET_BATCH_SIZE=4096
+BLOCK_SIZE=256
+NUM_BLOCKS=0
+SM_COUNT=0
+# 0 = the auto-sizer picks the herd from VRAM. Keep (herd x MAX_HOPS) / DP_MODULUS
+# below ~100000 DPs per GPU per round, or raise DP_MODULUS in the server config.
+TAME_SEEDS=0
+WILD_KANGAROOS=0
+HASH_CAPACITY=0
+CONVERSION_AFFINE=1
+LOG_N_ROUND=1
+CHECKPOINT_INTERVAL=0

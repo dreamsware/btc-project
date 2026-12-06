@@ -1,0 +1,62 @@
+- [Machine map](three-claude-instances-map.md) — alpha reasons, btc builds the puzzles and hosts the share, dualserver does trading
+- [Memory master](memory-master-is-the-share.md) — mirror memory/ after every write to ~/Scrivania/claude_memory/ (share emptied 19/09/2026)
+- [Lightspeed version branches](lightspeed-version-branches.md) — STORICO: superseded by the definitive tree on 19/09/2026
+- [v11.9 build verified](lightspeed-v11-9-build-verified.md) — compiles, self-test ALL PASS, solves the known-key target: the collision→key chain is fixed
+- [v11.11 diagnostics fixed](lightspeed-v11-11-diagnostics-fixed.md) — HOST_VERIFY sign bug, DP_GEN int32 overflow, DP overflow now visible, honest GH/s reporting
+- [DP export buffer starves wilds](dp-export-buffer-starves-wilds.md) — one shared buffer, tames take all 262144 slots, wilds get zero: collisions arithmetically impossible
+- [Throughput baseline](lightspeed-throughput-baseline.md) — ~0,89 GH/s piatto da v11.9 a v11.15; 5,5x dietro RCKangaroo normalizzato, di cui 1,33x termico e 4,1x kernel (shared-bound)
+- [Self-test 48 doesn't test DP sizing](selftest-48-does-not-exercise-dp-sizing.md) — it hard-codes DP_MODULUS, so its K_effective reading means nothing
+- [False-positive diagnosis state](false-positive-diagnosis-state.md) — what is proven, disproven and still open; full write-up in the project's READMEFIRST.md
+- [Bump version every update](bump-version-every-update.md) — version lives in include/version.h; bump it and add the changelog entry in the same edit
+- [Puzzle #135 risolto e chiave pubblica](puzzle-135-solved-retarget-needed.md) — chiave ora nota e verificata; retarget ancora da fare, bersagli sensati = quelli con pubkey esposta
+- [Lightspeed remaining work](lightspeed-remaining-work.md) — the two deferred architectural items: reusable tame tables and a persistent DP store
+- [GLV stays the base](glv-stays-the-base.md) — Willy's decision: keep the GLV endomorphism, don't propose removing it
+- [RCKangaroo reference](rckangaroo-reference.md) — benchmark solver: SOTA v2, K=1.15, DP 14–32, 14.5/19.3 GH/s
+- [Occupancy measured on the wrong kernel](occupancy-measured-on-the-wrong-kernel.md) — the 156-reg/33% diagnosis blames walk_batch<16>, which never runs; rcstyle16 is the live kernel and is shared-memory bound
+- [K-validate 76 never completed](kvalidate-76-never-completed.md) — task 2 was launched 29/08 but died after the banner; the 1.40 in run76.log is the auto-sizer prediction, not a measurement
+- [Experiment 3 launch bounds cannot work](experiment-3-launch-bounds-cannot-work.md) — the uncompiled 23:20 edit forces rcstyle16 to 80 regs for a 3rd block that shared memory can never admit
+- [GPU is thermally throttled, not stalling](gpu-is-thermally-throttled-not-stalling.md) — the panel's 135 W is an idle sample; under load the card draws 268 W, memory 83%, and thermally throttles 1935 -> 1425 MHz
+- [OOM: la copia pinned dei kangaroo](oom-kill-pinned-kangaroo-copy.md) — 2,59 GiB pinned su 7,7 GiB di RAM per leggere 2 elementi; il popup accusa journald ma journald e la vittima; risolto in v11.14
+- [I wild NON sono rotti (ritrattato)](wild-kangaroos-produce-almost-no-dps.md) — il deficit di DP wild era l'uscita anticipata su collisione, non un difetto: prova = i tame al 95,5% di un round completo
+- [Total Hops è una finzione dell'host](total-hops-is-a-host-side-fiction.md) — kangaroos × max_hops, non misurato: GH/s e K_effective gonfiati 3,1×; il tasso reale di cammino è 1,49 GH/s
+- [I reset a freddo NON dipendono dal carico](btc-hard-reset-under-gpu-load.md) — 5 in 6 giorni, zero log; il 03/09 alle 02:50 la macchina era ferma al 94,75% di idle: e alimentazione, non GPU
+- [v11.19 chiusa e verificata](v11-19-built-but-not-versioned.md) — version.h a 11.19, pannello e riga [R] ora concordano: test di accettazione superato
+- [Il K non dipendeva dal DP (rettificata)](k-effective-independent-of-dp-sizing.md) — la conclusione era sbagliata: la causa era il branco, non il cammino
+- [Dataset dei 160 puzzle](puzzle-dataset-160.md) — 83 chiavi verificate, zero scarti, costruito dalla transazione di finanziamento e non da liste altrui
+- [Strada del nonce chiusa](nonce-road-closed-rfc6979.md) — 15 nonce su 15 sono RFC6979: niente bias, e per i non risolti il nonce dipende dalla chiave cercata
+- [Le chiavi puzzle sono uniformi](puzzle-keys-are-uniform.md) — nessuna struttura, il range non si stringe: terza porta chiusa con prove
+- [Il branco era il bug del K](herd-size-was-the-K-bug.md) — 19,3M canguri su sqrt(N)=11,9M: da K=4296 a K=2,61, 1650x di lavoro in meno senza toccare il solver
+- [K si misura su chiavi casuali](k-measurement-needs-random-keys.md) — col seme fisso K sembra 1,34, col bersaglio fisso 0,83, in realta' e' 2,61
+- [L'occupancy non e' la leva](occupancy-is-not-the-lever.md) — alzarla da 33% a 67% peggiora il throughput di 3x: 126 registri sono il punto giusto
+- [Il throughput satura a 136 blocchi](throughput-satura-a-136-blocchi.md) — ~1,37 GH/s gia' con 393k canguri; riempire la VRAM non serve
+- [La coda pesante di K era la tabella che traboccava](k-coda-pesante-cicli-sterili.md) — non erano i cicli sterili; la negation map rende 1,34x, non e la colpevole
+- [Configurazione ottima: 393k canguri, DP=8](config-ottima-393k-dp8.md) — K medio 2,221 (mediana 1,743), e anche al punto di saturazione del throughput
+- [La negation map DANNEGGIA K](negation-map-danneggia-k.md) — spegnerla vale 1,33x: misurato con bracci intrecciati, sostituisce la vecchia nota "inerte"
+- [RCKangaroo misurato sulla nostra 3080](rckangaroo-misurato-sulla-nostra-3080.md) — K 1,477 e 2,37 GH/s: il divario vero e ~2x di kernel, non 30x; la loro geometria non e trasferibile
+- [Il divario scomposto: istruzioni per hop](divario-scomposto-istruzioni-per-hop.md) — 1,63x di istruzioni + 1,12x di emissione; per superarli servono kernel E SOTA+, nessuno dei due basta da solo
+- [Cicli sterili: tre difetti indipendenti](cicli-sterili-tre-difetti.md) — kernel morto, seconda tabella che e una copia, toppa che rompe le fusioni: ecco perche la simmetria rende zero
+- [K non e riproducibile fra sessioni](misura-K-non-riproducibile-fra-sessioni.md) — stesso binario, stesse chiavi: 2,221 alle 04:04 e 2,872 alle 23:00, ma 0,1% di scarto dentro la stessa finestra
+- [K non riproducibile: RISOLTO](misura-K-non-riproducibile-fra-sessioni.md) — era una corsa fra i miei script, non deriva della macchina
+- [La tabella dei salti non conta](tabella-salti-non-conta.md) — il seme pesa il 9% della varianza, e 512 voci non battono 256: non e li il vantaggio di RCKangaroo
+- [I salti erano mal tarati, non la negation map](blocco-g-salti-mal-tarati.md) — step_base +1 porta il braccio simmetrico da K=3,20 a 1,73 e pareggia i due bracci
+- [Esperimento 2 di Semaev avviato](esperimento-2-semaev-avviato.md) — Singular e msolve installati, S3-S5 generati e misurati, S7 e fuori portata
+- [Index calculus: funziona davvero](index-calculus-funziona-su-curva-giocattolo.md) — chiave recuperata su E/F_13^3 in 25 s; il pipeline di Jeff e completo, ma la decomposizione e ancora a forza bruta
+- [Ridurre l'intervallo e impossibile](riduzione-intervallo-impossibile.md) — per auto-riduzione un riduttore di range e gia un solutore DLP: l'idea di Jeff collassa nell'index calculus, che pero se e reale chiude i puzzle da solo
+- [L'auto-sizer era il difetto piu grosso](autosizer-dp-era-il-difetto-piu-grosso.md) — DP=32 e tabella hash da 3,5 GB: 6,5x sul puzzle 60, misurato a freddo e interlacciato; corretto in v11.24
+- [La fuga deterministica non funziona](negmap-fuga-deterministica-fallita.md) — togliere la toppa kprev intrappola i canguri in cicli: piu veloce per hop e non risolve piu; serve la macchina di RCKangaroo
+- [La toppa kprev costa meno dell'1%](toppa-kprev-costa-meno-dell-1-percento.md) — scatta allo 0,396% (= 1/jts) e la fuga sul punto fisso non scatta mai: il #7 non vale 1,3x, non costruire KernelB/C
+- [La griglia branco x DP e piatta](griglia-branco-dp-e-piatta.md) — 27 corse: lo spread fra celle e come il rumore interno, l'auto-sizer e gia sulla cella migliore; ritratta il "2,5x sul tavolo"
+- [Sul #70 la varianza e 9,2x](varianza-p70-e-9x-sulla-stessa-config.md) — stessa config, da 128 a 1177 s: servono 15-20 corse per braccio, e il 1,73x del cap del branco NON regge
+- [Trading di Jeff su btc](trading-jeff-su-btc.md) — progetto attivo in ~/Scrivania/trading-jeff; Celeron senza AVX, 8 GB RAM, una 3080: l'architettura nasce da li
+- [Il disco di btc e pieno di NVIDIA](disco-btc-pieno-di-nvidia.md) — 23 GB fra toolkit doppi, Nsight quadruplicati e installer mai cancellati; recuperati 8,3 GB
+- [La bacheca web per Jeff](bacheca-web-per-jeff.md) — funziona ma chiede l'accesso e lui non ce l'ha; e ferma
+- [btcsave: referti puliti per costruzione](btcsave-referti-puliti-per-costruzione.md) — 5 difetti sommati: i risultati anteriori all'8/9/2026 sono misure mai fatte o rumore
+- [File unico 33k+dormant](file-unico-33k-dormant.md) — 33.584 indirizzi completi in un solo file; pubkey solo per i 384 che hanno speso
+- [Relazioni 33k: strada chiusa](relazioni-33k-strada-chiusa.md) — stesso momento/software non collegano nulla; regge solo il legame del finanziatore (19% degli indirizzi)
+- [I 33k sono una notifica giudiziaria](33k-e-notifica-giudiziaria.md) — OP_RETURN del 22/05/2026 letto dalla catena; non e' un reperto di Satoshi, e il puzzle non e' suo
+- [I 25 antichi sono puliti](25-antichi-nonce-chiusi.md) — 864 firme, zero riusi di r e zero nonce deboli; resta solo il kangaroo sul nonce k<2^40
+- [btcsave: stato lavori set2026](btcsave-stato-lavori-set2026.md) — punto esatto al 9/9/2026: caccia.py lanciatore unico, venv con coincurve/fpylll, lista 8 miglioramenti da fare, riprendere dal punto 1 (coincurve nello scanner)
+- [Ricerca trasversale sugli ETF: chiusa](ricerca-trasversale-etf-chiusa.md) — 6 famiglie, 222.000 combinazioni, nessun vantaggio; il nullo giusto per chi sceglie e' la scelta casuale
+- [v0.2.2 di Jeff: corretta, strategia senza vantaggio](jeff-v0-2-2-corretta.md) — codice sano e run_download.py ora sicuro; perde 20/20, sweep 0/400 oltre la deriva; tre decisioni a Jeff
+- [Risposte dirette e veloci](risposte-dirette-e-veloci.md) — domanda diretta = risposta breve, un comando mirato, niente narrazione
+- [Albero definitivo LIGHTSPEED](lightspeed-definitive-tree.md) — Scrivania/LIGHTSPEED v11.26: solver 11.25 + client/server, spostabile; cosa e verificato e cosa no

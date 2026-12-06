@@ -1,0 +1,45 @@
+# Lightspeed - VALIDAZIONE K_EFFECTIVE (76 bit, chiave nota)
+#
+# SCOPO: misurare K_effective con l'AUTO-SIZER ATTIVO.
+# config_selftest_48.txt non lo fa: forza DP_MODULUS=1024 e HASH_CAPACITY,
+# quindi bypassa completamente il sizer e produce un K privo di significato
+# (13314 invece di ~1.40).
+#
+# Qui TAME_SEEDS / WILD_KANGAROOS / NUM_BLOCKS / DP_MODULUS / HASH_CAPACITY
+# sono tutti a 0: e' l'auto-detect che decide. E' esattamente il percorso che
+# gira sul bersaglio reale.
+#
+# CHIAVE VERA (ground truth): cf1a9fbe76c8b439580
+# Il solver DEVE stampare esattamente questa in success.txt.
+#
+# ATTESO sull'RTX 3080 (~0.9 GH/s):
+#   [DP_SIZING] overhead ratio ~0.25  ->  K_effective ~1.40
+#   durata ~5 minuti
+#   [DP_OVERFLOW] NON deve comparire
+#
+# MAX_HOPS=1024 e non 8192: con ~3.0e6 canguri e dp~2^14 i DP per round sono
+# ~1.5e5, sotto DP_EXPORT_CAPACITY=262144. Con 8192 sarebbero ~1.5e6, cioe'
+# 5.7x il buffer: scatterebbe l'overflow e la misura sarebbe falsata.
+
+START_RANGE=0000000000000000000000000000000000000000000008000000000000000000
+END_RANGE=000000000000000000000000000000000000000000000fffffffffffffffffff
+PUBLIC_KEY=03d88b72f9da9f395be16e3aafa3eb3ebcb1dc4cf2e12bf9fb725c0982c27caf6f
+
+KANGAROOS_PER_THREAD=16
+BLOCK_SIZE=256
+NUM_BLOCKS=0
+SM_COUNT=0
+
+TAME_SEEDS=0
+WILD_KANGAROOS=0
+
+MAX_HOPS=1024
+DP_MODULUS=0
+HASH_CAPACITY=0
+JUMP_TABLE_SIZE=512
+JUMP_TABLE_SEED=12345
+STEPS_PER_CYCLE=1024
+CONVERSION_AFFINE=1
+LOG_N_ROUND=1
+DP_CHECK_INTERVAL=1
+CHECKPOINT_INTERVAL=0

@@ -1,0 +1,236 @@
+
+[1m[0;36m╔══════════════════════════════════════════════════════════════╗[0m
+[1m[0;36m║   LIGHTSPEED KANGAROO SOLVER — Dependency Check & Setup     ║[0m
+[1m[0;36m╚══════════════════════════════════════════════════════════════╝[0m
+  version [1m[0;32mv11.15[0m
+
+[0;36m[1/5] Build tools[0m
+  [[0;32m OK [0m] g++ compiler
+  [[0;32m OK [0m] make
+  [[0;32m OK [0m] git
+  [[0;32m OK [0m] autoconf
+  [[0;32m OK [0m] automake
+  [[1;33mMISS[0m] libtool — installing...
+
+[0;36m[2/5] CUDA Toolkit[0m
+  [[0;32m OK [0m] CUDA toolkit 13.1 (/usr/local/cuda-13.1)
+  [[0;32m OK [0m] libcudart (CUDA runtime library)
+
+[0;36m[3/5] NVIDIA Driver & NVML[0m
+  [[0;32m OK [0m] NVIDIA driver 590.48.01
+  [[0;32m OK [0m] 1 GPU(s) detected: NVIDIA GeForce RTX 3080
+  [[0;32m OK [0m] libnvidia-ml (found in system lib)
+
+[0;36m[4/5] libsecp256k1 (elliptic curve library)[0m
+  [[0;32m OK [0m] libsecp256k1 (/usr/lib/x86_64-linux-gnu)
+  [[0;32m OK [0m] secp256k1.h (header)
+
+[0;36m[5/5] Summary[0m
+──────────────────────────────────────────────────────────────
+  [0;32mInstalled 1 missing dependency(ies) automatically[0m
+  [0;32mAll dependencies satisfied[0m
+
+[0;32mBinary 'lightspeed_core' is up to date[0m
+
+[0;36mCheckpoint detection[0m
+──────────────────────────────────────────────────────────────
+  [[1;33m -- [0m] No checkpoint found — will start fresh
+
+[0;36mGPU verification[0m
+──────────────────────────────────────────────────────────────
+  [GPU 0] NVIDIA GeForce RTX 3080 — 10240 MiB — driver 590.48.01 — compute 8.6
+
+[0;32m══════════════════════════════════════════════════════════════[0m
+[0;32m  Launching Lightspeed Kangaroo Solver...[0m
+[0;32m══════════════════════════════════════════════════════════════[0m
+
+[H[2J[3J[3J[38;5;46m
+·  ★    ·        ·    ★   ·       ·         ★       ·    ·       ★    ·        ·    ★   ·       ·    · ★
+▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
+█                                                                                                      █
+█  ── ─── ═══▶  █     █ █████ █  █ █████ ████ ████▄ █████ █████ █████ ████▄  ◀═══ ─── ── ─  ·  ★  ·  █
+█  ── ─── ═══▶  █     █ █     █  █   █   █    █   █ █     █     █     █   █  ◀═══ ─── ── ─     ·      █
+█  ── ─── ═══▶  █     █ █ ███ ████   █   ████ ████▄ ████  ████  ████  █   █  ◀═══ ─── ── ─  ★    ·   █
+█  ── ─── ═══▶  █     █ █   █ █  █   █      █ █     █     █     █     █   █  ◀═══ ─── ── ─   ·        █
+█  ── ─── ═══▶  █████ █ █████ █  █   █   ████ █     █████ █████ █████ ████▄  ◀═══ ─── ── ─  ·  ★  ·  █
+█                                                                                                      █
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+·  ★    ·        ·    ★   ·       ·         ★       ·    ·       ★    ·        ·    ★   ·       ·    · ★
+[0m[VERSION] Lightspeed v11.15
+[GPU 0] rcstyle mode (K=16): split buffers skipped
+[JUMP_SEED] seed=12345
+[JUMP_TABLE] step_base=23  entries=256  avg=2^21.6  min=2^14.2  max=2^23.0
+[JMP_VERIFY] j=0 dist=2^19.0  x_lo: act=0x7d393a7f57894704 exp=0x7d393a7f57894704 OK
+[JMP_VERIFY] j=1 dist=2^18.2  x_lo: act=0x3c838e69a060f40a exp=0x3c838e69a060f40a OK
+[JMP_VERIFY] j=2 dist=2^22.4  x_lo: act=0x0de08fa202c3ce47 exp=0x0de08fa202c3ce47 OK
+[CONST_MEM] c_use_cpu_hash_only=0
+[SHARED_MEM] Configured MaxShared carve-out for rcstyle kernels (JTS=256)
+[PRE-WALK] Kang #0: type=0 inv=0 prev_jump=65535
+[PRE-WALK]   point.x[0]=0x35e7460655e9566c  point.z[0]=0xf88dbdb37815d2c2
+[PRE-WALK]   dist=0x000000000000000000000000000000000000000000000000000000000053882a
+[PRE-WALK]   actual_x_lo=0x35e7460655e9566c  expected_x_lo=0x341cf36344f65ece  Z=17910179871633822402  MISMATCH (note: Z may not be 1)
+[1;36m  LIGHTSPEED v11.15[0m  —  [DP_OVERFLOW] fires again: the host now reads the attempt counters, not just the write cursor
+
+[MULTI-GPU] Using 1 GPU(s)
+[GPU 0] NVIDIA GeForce RTX 3080 (68 SMs, 9877 MB VRAM)
+[AUTO-DETECT] SM_COUNT = 68 (from GPU 0: NVIDIA GeForce RTX 3080)
+[AUTO-DETECT] NUM_BLOCKS = 136 (2 blocks/SM x 68 SMs)
+[AUTO-DETECT] TAME_SEEDS = 6427136, WILD_KANGAROOS = 12854272, total = 19281408
+[AUTO-DETECT] VRAM per GPU: kangaroos 6436 MB + hash 448 MB + fixed 30 MB = 6914 MB / 9877 MB
+[DP_CHECK] fill=0.1%  overhead ratio=2353.688  ->  K_effective=2354.84  (SOTA=1.15)
+[WARNING] overhead ratio 2353.7 means ~2048x more work than SOTA.
+          Lower DP_MODULUS, or use fewer kangaroos.
+[CONFIG] tame=6427136 wild=12854272 total=19281408  hash_capacity=8388608  blocks=136×256
+[SYMMETRY] mid_key  = 0x0000000000000000000000000000000000000000000000000000bfffffffffff
+[SYMMETRY] half_range = 0x00000000000000000000000000000000000000000000000000003fffffffffff (46 bits)
+[BATCH] K=16  kangaroos=19281408 (tame=6427136 wild=12854272)  threads=1205088
+[BATCH] tame:wild ratio = 0.5:1  (1 field_inv per 16 hops)
+[SYMMETRY] Q' = Q - mid*G computed (x.low=0xe1ebbbd8607d65fb)
+[SYMMETRY] -Q' computed            (x.low=0xe1ebbbd8607d65fb)
+[WILD SEEDS] wild_stride = 0x0000000000000000000000000000000000000000000000000000000000a71055  (uniform spacing, no decorrelation)
+[15;1H[J[OCCUPANCY] kernel misurato: kernelA_rcstyle16  (K=16, block=256)
+[OCCUPANCY]   126 regs -> 2 blocchi | 40960 B shared -> 2 blocchi | thread -> 6 blocchi
+[OCCUPANCY]   effettivi: 2 blocchi/SM  — vincolo dominante: SHARED
+[OCCUPANCY] kernel misurato: kernelA_rcstyle16  (K=16, block=256)
+[OCCUPANCY]   126 regs -> 2 blocchi | 40960 B shared -> 2 blocchi | thread -> 6 blocchi
+[OCCUPANCY]   effettivi: 2 blocchi/SM  — vincolo dominante: SHARED
+
+==================== DEBUG TAME SEEDS (FULL) ====================
+[DEBUG GPU] primi 5 tame seeds in affine:
+  [0] X=e9544e37b8abb745deebea3eacd4616639f25c172dd6f8ce341cf36344f65ece  Y=57cbeb2e6fb626e11c7d20f769028fe714578128ca99a9a27fecc059ed2d70cf
+  [1] X=ec9a34a87caa7d32ced32f15f5862783b8ad0d4ff7f609ea0bb4cd115423b7dc  Y=4cace6aec263e6089be31d1a6e3b3e5e6de0bf0ecdb817301fc7bf2660d8e381
+  [2] X=a62e170a89d2aaec13bf88d9dc62da783d6fe2f7b8414de49cb28640cdd3dab4  Y=e66593ea8428f384adf5d6018fb1793d85b76eaaa0e118eed3c6407d1d110ee1
+  [3] X=ed3a18e0b9d5474ea4697009baa2e144d7e76fe55c91149526edd8c97d49c636  Y=596a620a58f5a1ee83728ad4a8c5080b390140bdac0ac04935bbf0bccff8d724
+  [4] X=946a300ed666d2273bba84ffc744c130861e5f59ebd1d84f2751981bfd281219  Y=63fa14991d8dfb8030b002d82bbf602e8cf9602e595c1e84851c4d3e37c2eed5
+[DEBUG] prime distanze tame:
+  dist[0] = 000000000000000000000000000000000000000000000000000000000053882a
+  dist[1] = 0000000000000000000000000000000000000000000000000000000000fa987f
+  dist[2] = 0000000000000000000000000000000000000000000000000000000001a1a8d4
+  dist[3] = 000000000000000000000000000000000000000000000000000000000248b929
+  dist[4] = 0000000000000000000000000000000000000000000000000000000002efc97e
+  dist[5] = 000000000000000000000000000000000000000000000000000000000396d9d3
+  dist[6] = 00000000000000000000000000000000000000000000000000000000043dea28
+  dist[7] = 0000000000000000000000000000000000000000000000000000000004e4fa7d
+[DBG 1*G] X=79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798  Y=483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8
+[DBG 2*G] X=c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5  Y=1ae168fea63dc339a3c58419466ceaeef7f632653266d0e1236431a950cfe52a
+[DBG MUL] (k0*G).x = e9544e37b8abb745deebea3eacd4616639f25c172dd6f8ce341cf36344f65ece
+=================================================================
+==================== RUNNING TEST SUITE ====================
+[TEST OK] Drift modulo is consistent
+[ALL BASIC TESTS PASSED]
+[HT_SELFTEST] cross-type collision detected : PASS
+[HT_SELFTEST] 256-bit distance round-trip   : PASS
+[HT_SELFTEST] fingerprint entropy (limbs[0]): PASS
+[HT_SELFTEST] result: ALL PASS
+Starting search on 1 GPU(s)...
+[REGS-LINKED] kernelA_walk_batch<8>: 255 regs, 32768 smem, 1336 local
+[REGS-LINKED] kernelA_walk_batch<16>: 156 regs, 32768 smem, 3272 local
+[REGS-LINKED] kernelA_walk_batch<24>: 156 regs, 32768 smem, 4648 local
+[REGS-LINKED] kernelB_distance_dp:   100 regs, 16384 smem, 208 local
+[REGS-LINKED] kernelC_loop_escape:   126 regs, 49152 smem, 200 local
+[REGS-LINKED] kernelA_soa<16>:       128 regs, 32768 smem, 1144 local
+[REGS-LINKED] kernelA_soa<24>:       128 regs, 32768 smem, 1448 local
+[REGS-LINKED] kernelA_soa<64>:       128 regs, 32768 smem, 2920 local
+[REGS-LINKED] kernelA_regwave:       128 regs, 32768 smem, 864 local
+[REGS-LINKED] kernelA_rcstyle:       126 regs, 40960 smem, 8520 local
+[REGS-LINKED] kernelA_rcstyle8:      126 regs, 40960 smem, 1464 local
+[REGS-LINKED] kernelA_rcstyle12:     126 regs, 40960 smem, 1976 local
+[REGS-LINKED] kernelA_rcstyle16:     126 regs, 40960 smem, 2472 local
+[REGS-LINKED] kernelA_rcstyle24:     127 regs, 40960 smem, 3480 local
+[REGS-LINKED] kernelA_rcstyle32:     127 regs, 40960 smem, 4488 local
+[CONST_MEM] c_jump_distances[0].limbs[0]=520461 [1].limbs[0]=292531 [2].limbs[0]=5435410
+[CONST_MEM] c_n.limbs[3]=0xffffffffffffffff  c_n.limbs[0]=0xbfd25e8cd0364141
+[CONST_MEM] c_dp_modulus=1024
+[CONST_MEM] c_dp_check_interval=1
+[H[2J[3J[3J[38;5;46m
+·  ★    ·        ·    ★   ·       ·         ★       ·    ·       ★    ·        ·    ★   ·       ·    · ★
+▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
+█                                                                                                      █
+█  ── ─── ═══▶  █     █ █████ █  █ █████ ████ ████▄ █████ █████ █████ ████▄  ◀═══ ─── ── ─  ·  ★  ·  █
+█  ── ─── ═══▶  █     █ █     █  █   █   █    █   █ █     █     █     █   █  ◀═══ ─── ── ─     ·      █
+█  ── ─── ═══▶  █     █ █ ███ ████   █   ████ ████▄ ████  ████  ████  █   █  ◀═══ ─── ── ─  ★    ·   █
+█  ── ─── ═══▶  █     █ █   █ █  █   █      █ █     █     █     █     █   █  ◀═══ ─── ── ─   ·        █
+█  ── ─── ═══▶  █████ █ █████ █  █   █   ████ █     █████ █████ █████ ████▄  ◀═══ ─── ── ─  ·  ★  ·  █
+█                                                                                                      █
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+·  ★    ·        ·    ★   ·       ·         ★       ·    ·       ★    ·        ·    ★   ·       ·    · ★
+[0m[15;1H[TIMING] kernel+sync: 175551.2 ms
+[HT_DIAG r1] entries=0 fill=0.0000% | calls=4 new=3 dup_same=0 coll=1 exhausted=0
+[DP_OVERFLOW] GPU 0: generated 49662630 DPs (tame=49619707 wild=42923), buffer holds 262144 (quota 131072/type) — DROPPED 49488635 tame + 0 wild = 49488635 (99.65% lost). Raise DP_MODULUS or DP_EXPORT_CAPACITY.
+[DP_GEN r1] generated: tame=49619707 wild=42923 | exported: tame=131072 wild=42923 total=173995 (expected tame=51417088 wild=102834176)
+[FP_DIAG r1] cum_tame=130938 cum_wild=42691 matches_total=0
+
+[GPU 0][HASH REFRESH] Table at 100.0% (8388608 / 8388608) — clearing (epoch 1)
+[GPU 0] Intra-GPU collision detected!
+[WALK_CHECK] TAME[0] inv=0 (-1)^inv*dist*G vs current: X=0 Y=0
+[WALK_CHECK]   EXP X=0xb9b8425ca0af1bbd96663bfd559a5bf0  ACT X=0x3073545adb4b830f3d64775458ae4ed5
+[WALK_CHECK]   EXP Y.low=0x0b77e4260649d1f1  ACT Y.low=0xe3813ed042d934aa
+[WALK_CHECK]   dist=0xffffffffffffffff_ffffffffc849bc87  inv=0  prev_jump=131
+[WALK_CHECK] WILD[6427136] inv=1 (-1)^inv*(Q+dist*G) vs current: X=1 Y=1
+
+[HOST_VERIFY] Checking 10 tame + 10 wild kangaroos after round 1...
+[HOST_VERIFY] TAME[0] type=0 inv=0: X_lo OK  Y_lo OK  dist=0x0000000000000000ffffffffffffffffffffffffffffffffffffffffc849bc87
+[HOST_VERIFY] TAME[1] type=0 inv=0: X_lo OK  Y_lo OK  dist=0x0000000000000000000000000000000000000000000000000000000010d234f0
+[HOST_VERIFY] TAME[2] type=0 inv=0: X_lo OK  Y_lo OK  dist=0x0000000000000000ffffffffffffffffffffffffffffffffffffffffffa10b02
+[HOST_VERIFY] TAME[3] type=0 inv=0: X_lo OK  Y_lo OK  dist=0x0000000000000000000000000000000000000000000000000000000006550121
+[HOST_VERIFY] TAME[4] type=0 inv=1: X_lo OK  Y_lo OK  dist=0x00000000000000000000000000000000000000000000000000000000129d8401
+[HOST_VERIFY] TAME[5] type=0 inv=0: X_lo OK  Y_lo OK  dist=0x0000000000000000000000000000000000000000000000000000000002aa39fd
+[HOST_VERIFY] TAME[6] type=0 inv=1: X_lo OK  Y_lo OK  dist=0x00000000000000000000000000000000000000000000000000000000101dbfb8
+[HOST_VERIFY] TAME[7] type=0 inv=0: X_lo OK  Y_lo OK  dist=0x0000000000000000000000000000000000000000000000000000000003aa2902
+[HOST_VERIFY] TAME[8] type=0 inv=0: X_lo OK  Y_lo OK  dist=0x0000000000000000ffffffffffffffffffffffffffffffffffffffffca5d58db
+[HOST_VERIFY] TAME[9] type=0 inv=1: X_lo OK  Y_lo OK  dist=0x0000000000000000ffffffffffffffffffffffffffffffffffffffffe9555350
+[HOST_VERIFY] WILD[6427136] type=1 inv=1: X_lo OK  Y_lo OK  dist=0x00000000000000000000000000000000000000000000000000000000011f919e
+[HOST_VERIFY] WILD[6427137] type=1 inv=0: X_lo OK  Y_lo OK  dist=0x00000000000000000000000000000000000000000000000000000000044b9ac3
+[HOST_VERIFY] WILD[6427138] type=1 inv=0: X_lo OK  Y_lo OK  dist=0x0000000000000000000000000000000000000000000000000000000003f2bbc1
+[HOST_VERIFY] WILD[6427139] type=1 inv=0: X_lo OK  Y_lo OK  dist=0x000000000000000000000000000000000000000000000000000000000b30963a
+[HOST_VERIFY] WILD[6427140] type=1 inv=0: X_lo OK  Y_lo OK  dist=0x000000000000000000000000000000000000000000000000000000000a71d4ae
+[HOST_VERIFY] WILD[6427141] type=1 inv=1: X_lo OK  Y_lo OK  dist=0x0000000000000000000000000000000000000000000000000000000003f80ae6
+[HOST_VERIFY] WILD[6427142] type=1 inv=0: X_lo OK  Y_lo OK  dist=0x0000000000000000000000000000000000000000000000000000000005e47e43
+[HOST_VERIFY] WILD[6427143] type=1 inv=1: X_lo OK  Y_lo OK  dist=0x0000000000000000000000000000000000000000000000000000000014113257
+[HOST_VERIFY] WILD[6427144] type=1 inv=0: X_lo OK  Y_lo OK  dist=0x0000000000000000000000000000000000000000000000000000000013975ddd
+[HOST_VERIFY] WILD[6427145] type=1 inv=1: X_lo OK  Y_lo OK  dist=0x0000000000000000ffffffffffffffffffffffffffffffffffffffffff491570
+
+[AUDIT r1] tame_dps=0 wild_dps=0 total=0 ratio=0.00%
+[AUDIT r1] table empty (just refreshed/cleared) — nothing to audit this round
+[TIMING] hash_refresh: 3.0 ms | checkpoint: 0.0 ms | ht_diag: 0.1 ms | collision_chk: 116.6 ms | dp_export: 116.6 ms | verify+audit: 3425.3 ms
+[R1] 0.882 GH/s round | 0.882 GH/s avg  hops=157953294336  time=179.1s
+[PERF] throughput=0.882 GH/s  (RTX4090 ref=14.5 -> 6.1%, RTX5090 ref=19.3 -> 4.6%)
+[15;1H[J[1m[93;40m========================================================================= ROUND 1 ======================================================================[0m
+START RANGE:     0000000000000000000000000000000000000000000000000000800000000000
+END RANGE:       0000000000000000000000000000000000000000000000000000ffffffffffff
+RANGE SIZE:      00000000000000000000000000000000000000000000000000007fffffffffff
+RANGE:           47BITS
+PUBLIC KEY:      023bb2754a7735f2923135f12ec3e70e517bf539b7bbb20e0c510cf20b35aedb72
+STRIDE:          0000000000000000000000000000000000000000000000000000000000a71055  DRIFT MOD RANGE: 0000000000000000ffffffffffffffffffffffffffffffffffffffffc72a2ae9
+STRIDE AUTO:     10948693
+1st TAME SEED:   0000000000000000000000000000000000000000000000000000800000000000  1st WILD SEED X: 0x2ae1d4509f8de11d    1st WILD SEED Y: 0x93e1ef68d52949a2
+---------------------------------------------------------------------------- INFO CONFIG -----------------------------------------------------------------------
+[DP_MOD=1024]             [MAX_HOPS=8192]           [LOG=1]                   [HASH=2<<23]              [DP_CHK=1]                [AFFINE=1]                
+[TAME=6427136]            [WILD=12854272]           [KANG=19281408]           [BLK=256]                 [NBLK=136]                [THREADS=34816]           
+[SM=68]                   [WARPS=1088]              [W/SM=16.00]              [JUMP=256]                
+--------------------------------------------------------------------------- INFO PROGRESS ----------------------------------------------------------------------
+explored=0.22446513%                   entries=0                              coll=0.0000%                           rate=0/s                               
+epoch=1                                dp_mod=1024                            threshold=85%                          mem=0.0 MB                             
+tame[0]=18446744072774859911           wild[0]=18846110                       drift=953537815                        cum_dps=8388608                        
+--GPU0---------NVIDIA GeForce RTX 3080----------------------------------------------------------------------------------------------------------------------
+[43;30mGPU                                               [0m[42;30mROUND                                             [0m[44;37mTHROUGHPUT                                        [0m
+GPU utilization:                        83 %      Round time:                      179096.3 ms      Speed (round):                    0.882 GH/s      
+Power (load):             267 W avg / 340 max      Rounds/s:                             0.0056      Speed (avg):                      0.867 GH/s      
+Temperature:                      85 °C max      Registers/thread:                        126      vs RTX 4090:                           6.1 %      
+SM occupancy:                         33.3 %      Total hops:                     157953294336      (ref 4090=14.5               5090=19.3 GH/s)      
+SM clock:                 1594 MHz avg / 1125 min      Mem utilization:                        83 %      Throttling:               SI - clock ridotto      
+Hash fill:                            0.00 %      Hops this round:                157953294336      Time elapsed:                        182.1 s      
+
+[COLLISION] GPU 0: TAME (dist=0x00000000000000000000000000000000000000000000000000001b8a2ef2c2ca, inv=1) vs WILD+ (dist=0x000000000000000000000000000000000000000000000000000000675e0d6289, inv=1) inv_xor=0
+[COLLISION] Type: TAME-WILD+ (inv_xor=0)
+[COLLISION] GLV orbit=0 (identity), inv_xor=0 -> predicted candidate #0, formula 'same-point'
+[GLV] VERIFIED via same-point formula #0: sym+ (mid + diff)
+[GLV] metadata prediction: CORRECT — resolution is deterministic (orbit=0 inv_xor=0, tried 1 candidate)
+
+Private Key Found!
+(hex): 0000000000000000000000000000000000000000000000000000db22d0e56040
+
+[SOLVED] Private Key Found: 0x0000000000000000000000000000000000000000000000000000db22d0e56040 (round 1)
+[K_MEASURE] range=47 bit  sqrt(N)=1.1863e+07  total_hops=1.5795e+11
+[K_MEASURE] K_effective = 13314.467   (SOTA v2 = 1.15, classic 3-way = 2.10)
+[SUCCESS] Key saved to success.txt

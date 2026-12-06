@@ -1,0 +1,544 @@
+===============================================================================
+ GUIDA — ALLINEARE IL BOX GPU ALLA CONFIGURAZIONE DEL PC WINDOWS
+ Rilevata il 29/08/2026 sul PC Windows (Claude Code 2.1.251, Opus 5)
+===============================================================================
+
+ INDICE
+   PARTE 1 — Aggiornare Claude Code (versione + modello)
+   PARTE 2 — Allineare le impostazioni
+   PARTE 3 — Cosa c'e' disponibile: skill, agent, tool, MCP
+   PARTE 4 — Cosa NON serve copiare, e perche'
+
+ >>> CORRETTO IL 29/08/2026 DOPO LA RISPOSTA DAL BOX <<<
+ >>> Leggere update_risposta_box.txt, che integra e corregge questo file. <<<
+
+ LE MACCHINE IN GIOCO — LEGGERE PRIMA DI APPLICARE QUALSIASI COSA
+ ----------------------------------------------------------------
+ Ci sono TRE istanze di Claude Code su TRE macchine diverse, e non fanno
+ lo stesso lavoro. Confonderle e' il motivo per cui questa guida era nata
+ sbagliata.
+
+   DESKTOP-FRFEE2V   192.168.1.222   PC Windows. Analisi e ragionamento su
+                                     Lightspeed. Nessun plugin, nessun MCP
+                                     locale, nessuna skill custom.
+                                     Non compila: niente CUDA, niente g++.
+
+   192.168.1.156                     Ospita la share "Condivisa", dove sta
+                                     il progetto Lightspeed. E' il punto di
+                                     incontro fra le macchine.
+
+   dreamsware-dualserver             Progetto TRADING, non Lightspeed.
+                   192.168.1.14      Ha 17 plugin, 3 skill utente e i due
+                                     MCP locali trading-system e
+                                     cashcarry-system. E' da qui che viene
+                                     update_risposta_box.txt.
+
+   box GPU                           Dove Lightspeed viene compilato e
+                                     testato (RTX 3080). Il suo corredo di
+                                     plugin/skill NON e' stato censito.
+
+ CONSEGUENZA
+   L'inventario in update_risposta_box.txt (17 plugin, crypto-review, ecc.)
+   descrive la macchina del TRADING. Non e' automaticamente vero del box
+   che compila Lightspeed. Prima di dire "al box manca X", censirlo:
+
+       /plugin
+       ls ~/.claude/skills/ 2>/dev/null
+       cat ~/.claude/settings.json
+
+ ERRORE DI IMPOSTAZIONE DI QUESTA GUIDA, CORRETTO
+ -------------------------------------------------
+ Questa guida era stata scritta per rendere le altre macchine uguali al PC
+ Windows. La direzione era SBAGLIATA: il PC Windows e' la macchina piu'
+ povera del gruppo, non il modello da replicare. Le macchine NON vanno rese
+ identiche — ognuna ha il corredo che serve al suo lavoro.
+
+ Quindi:
+   * PARTE 1 (versione): utile ovunque, l'unica cosa che va davvero
+     allineata su tutte le macchine.
+   * PARTE 2 (impostazioni): da applicare SOLO con lo script python che
+     fonde, mai copiando il JSON a mano.
+   * PARTE 3 e PARTE 4 fotografano il PC WINDOWS. Non sono l'elenco di cosa
+     e' disponibile in generale.
+   * PARTE 5 (estensioni VS Code) e PARTE 6 (memoria): utili ovunque.
+
+ >>> DUE TRAPPOLE DA NON FARE, MAI <<<
+
+ 1. NON scrivere  "model": "opus"  sul box.
+    Il box ha  "model": "opus[1m]"  — il suffisso [1m] seleziona la finestra
+    da 1 MILIONE di token. Sostituirlo con "opus" la riporta a 200k. Su un
+    main.cu da 130 KB la differenza si sente subito.
+
+ 2. NON copiare a mano il blocco JSON della PARTE 2.
+    Il settings.json del box contiene "enabledPlugins" con 17 voci:
+    sovrascriverlo disattiva tutti i plugin insieme, e con loro i loro
+    agent, skill e MCP. Lo script python della PARTE 2 usa d.update(), che
+    FONDE e quindi e' sicuro. Usare lo script, non il blocco.
+
+ LA COSA PIU' IMPORTANTE, IN UNA RIGA
+   Sul PC Windows non c'e' nessun plugin installato e nessun MCP configurato
+   in locale. Sul BOX ce ne sono molti. Le due macchine NON vanno rese
+   identiche: vanno tenute entrambe aggiornate come versione, e per il resto
+   ognuna ha il suo corredo.
+
+
+===============================================================================
+ PARTE 1 — AGGIORNARE CLAUDE CODE
+===============================================================================
+
+PERCHE' "claude --update" NON ERA BASTATO
+------------------------------------------
+L'update era gia' riuscito:
+
+    Successfully updated from 2.1.197 to version 2.1.251
+
+ma /status continuava a dire 2.1.197. Motivo: una sessione gia' avviata NON
+cambia versione in corsa. Il processo Node ha caricato il codice vecchio
+all'avvio e se lo tiene finche' non esce. Non serve ri-aggiornare: serve
+USCIRE e RIENTRARE.
+
+Secondo punto: lanciando Claude Code dall'estensione VS Code usi il SERVER
+DELL'ESTENSIONE, che si aggiorna per conto suo ed era rimasto a 2.1.126.
+Per prendere la versione aggiornata lancia da terminale normale.
+
+PROCEDURA
+---------
+1) Esci dalla sessione in corso:      Ctrl+D    (oppure  /exit)
+
+2) Verifica il binario:               claude --version
+   Deve rispondere: 2.1.251
+
+3) Rientra da TERMINALE NORMALE (non da VS Code):
+
+       # PATH: dipende dalla macchina.
+       #   /srv/condivisa/...  sulla macchina che OSPITA la share (192.168.1.156)
+       #   /mnt/share/...      su un box che la monta via CIFS
+       # Vedi update_risposta_box.txt PARTE D per il mount.
+       cd "/mnt/share/LS_v.11.8 multigpu"    # oppure /srv/condivisa/...
+       claude
+
+4) Seleziona il modello:              /model      -> Opus 5
+
+5) Verifica:                          /status
+   Deve mostrare Version 2.1.251 e il modello Opus 5.
+
+SE AL PUNTO 2 DICE ANCORA 2.1.197
+----------------------------------
+Nel PATH c'e' piu' di un binario "claude" e l'update ne ha aggiornato uno
+diverso da quello che lanci:
+
+       which -a claude
+       npm install -g @anthropic-ai/claude-code@latest
+       claude --version
+
+SE OPUS 5 NON COMPARE NEMMENO CON 2.1.251
+------------------------------------------
+Allora non e' la versione ma account o backend:
+
+       /status
+       env | grep -E 'ANTHROPIC|CLAUDE_CODE'
+
+Configurazione rilevata sul box il 29/08/2026 (e' gia' corretta):
+
+       Login method:             Claude Max account  -> HA accesso a Opus
+       Email:                    dreamsware@libero.it
+       ANTHROPIC_API_KEY:        non impostata (auth da file ~/.claude/)
+       CLAUDE_CODE_USE_BEDROCK:  non impostata
+       CLAUDE_CODE_USE_VERTEX:   non impostata
+       CLAUDE_CODE_EXECPATH:     ~/.npm-global/lib/node_modules/
+                                 @anthropic-ai/claude-code/bin/
+
+L'installazione in uso e' quella npm globale, cioe' proprio quella che
+"claude --update" aggiorna. Quindi il riavvio basta.
+
+NOTA: sul PC Windows l'auth passa invece da ANTHROPIC_API_KEY. Sono due modi
+diversi di autenticarsi, entrambi validi. Non c'e' bisogno di uniformarli.
+
+
+===============================================================================
+ PARTE 2 — ALLINEARE LE IMPOSTAZIONI
+===============================================================================
+
+Questo e' il contenuto ESATTO di ~/.claude/settings.json sul PC Windows.
+E' l'unica cosa che va davvero copiata.
+
+    {
+      "model": "opus",
+      "alwaysThinkingEnabled": true,
+      "effortLevel": "xhigh",
+      "tui": "fullscreen",
+      "theme": "dark",
+      "permissions": {
+        "defaultMode": "bypassPermissions"
+      },
+      "skipDangerousModePermissionPrompt": true
+    }
+
+COSA FA OGNI VOCE
+-----------------
+  model: "opus"   <<< SUL BOX DEVE RESTARE "opus[1m]" — NON SOSTITUIRE >>>
+      ALIAS, non un id per esteso. Punta sempre all'ultimo Opus disponibile.
+      Se ci scrivi "claude-opus-4-7-..." resti indietro al prossimo rilascio,
+      che e' esattamente il problema da cui siamo partiti.
+      Il suffisso [1m] e' un'aggiunta all'alias, non un'alternativa: seleziona
+      la finestra di contesto da 1 milione di token. "opus[1m]" e' quindi
+      STRETTAMENTE MIGLIORE di "opus" — mantiene l'auto-aggiornamento del
+      modello E il contesto grande. Sul PC Windows manca solo perche' non e'
+      stato impostato, non perche' sia sbagliato.
+
+  alwaysThinkingEnabled: true
+      Ragionamento esteso sempre attivo. Piu' lento, molto piu' accurato sui
+      problemi non banali. Su questo progetto conviene.
+
+  effortLevel: "xhigh"
+      Livello di sforzo. Valori: low / medium / high / xhigh / max.
+
+  tui: "fullscreen"
+      Interfaccia a schermo intero.
+
+  theme: "dark"
+
+  permissions.defaultMode: "bypassPermissions"
+  skipDangerousModePermissionPrompt: true
+      >>> ATTENZIONE, LEGGI PRIMA DI COPIARE <<<
+      Queste due disattivano le richieste di conferma: Claude Code esegue
+      comandi senza chiedere. Sul box GPU vuol dire che puo' compilare,
+      cancellare file e lanciare processi senza fermarsi.
+      Sul box stai gia' lavorando in "auto mode", quindi il comportamento e'
+      simile, ma e' una scelta consapevole, non un dettaglio estetico.
+      Se preferisci tenere le conferme, ometti queste due righe: tutto il
+      resto funziona uguale.
+
+COME APPLICARLO
+---------------
+       python3 - <<'EOF'
+       import json, pathlib
+       p = pathlib.Path.home() / ".claude" / "settings.json"
+       d = json.loads(p.read_text()) if p.exists() else {}
+       d.update({
+           "model": "opus",
+           "alwaysThinkingEnabled": True,
+           "effortLevel": "xhigh",
+           "tui": "fullscreen",
+           "theme": "dark",
+       })
+       # Righe seguenti: scommentale SOLO se vuoi disattivare le conferme
+       # d.setdefault("permissions", {})["defaultMode"] = "bypassPermissions"
+       # d["skipDangerousModePermissionPrompt"] = True
+       p.write_text(json.dumps(d, indent=2))
+       print(p.read_text())
+       EOF
+
+Poi riavvia Claude Code.
+
+
+===============================================================================
+ PARTE 3 — COSA C'E' DISPONIBILE
+===============================================================================
+
+Tutto quanto segue e' BUILT-IN nella CLI 2.1.251. Non va installato niente:
+compare da solo quando la versione e' quella giusta.
+
+SKILL (si invocano con /nome)
+------------------------------
+  Sviluppo e qualita' del codice
+    /code-review        Review del diff o di una PR. Livelli low..max; "ultra"
+                        lancia una review multi-agent in cloud
+    /simplify           Riuso, semplificazione, efficienza. Solo qualita',
+                        non cerca bug
+    /security-review    Review di sicurezza delle modifiche sul branch
+    /init               Crea il CLAUDE.md del progetto
+    /run                Avvia l'app del progetto per vedere una modifica
+                        funzionare davvero
+
+  Configurazione di Claude Code
+    /update-config      Modifica settings.json: permessi, variabili, hook.
+                        Serve per gli automatismi ("ogni volta che X, fai Y"):
+                        quelli li esegue l'harness, non il modello
+    /keybindings-help   Scorciatoie da tastiera, ~/.claude/keybindings.json
+    /fewer-permission-prompts
+                        Scansiona i transcript e crea una allowlist dei
+                        comandi ripetuti, per ridurre le conferme
+
+  Automazione
+    /loop               Ripete un prompt o uno slash command a intervalli
+                        (es. /loop 5m /code-review). Senza intervallo si
+                        auto-regola
+    /schedule           Agenti cloud pianificati (cron). Anche una-tantum
+
+  Documenti e visualizzazione
+    /artifact-design    Da caricare PRIMA di creare un artifact
+    /artifact-diagramming   Diagrammi dentro gli artifact
+    /artifact-capabilities  Capacita' runtime di un artifact pubblicato
+    /dataviz            Da caricare PRIMA di scrivere codice di grafici
+
+  Riferimento
+    /claude-api         Model id, prezzi, parametri, streaming, tool use,
+                        caching. Da consultare invece di andare a memoria
+
+SUBAGENT (si lanciano col tool Agent)
+--------------------------------------
+    Explore             Ricerca read-only ad ampio raggio. Legge estratti,
+                        trova dove sta il codice. Non fa review
+    Plan                Architetto: piani di implementazione, file critici,
+                        trade-off
+    general-purpose     Ricerche complesse e task multi-step
+    claude-code-guide   Domande su Claude Code, Agent SDK, API Anthropic
+    claude              Catch-all
+    statusline-setup    Configura la status line
+
+TOOL NOTEVOLI
+-------------
+    Workflow            Orchestrazione multi-agent deterministica (fan-out,
+                        verifica avversariale, sintesi). E' quello che ha
+                        prodotto la ricerca sul Puzzle 135.
+                        >>> Va usato SOLO se lo chiedi esplicitamente:
+                            puo' lanciare decine di agenti e costa parecchio
+    Artifact            Pubblica una pagina HTML/Markdown su claude.ai,
+                        privata di default, con un link condivisibile
+    WebSearch/WebFetch  Ricerca e lettura di pagine web
+    Agent / SendMessage Lancia subagent e li prosegue mantenendo il contesto
+    ScheduleWakeup      Auto-pianificazione per i loop
+    SendUserFile        Consegna un file nella conversazione
+    NotebookEdit        Modifica notebook Jupyter
+    EnterPlanMode       Modalita' pianificazione prima di modificare
+    EnterWorktree       Worktree git isolato
+    mcp__ide__*         Esecuzione codice e diagnostics via estensione IDE
+
+MCP CONNESSI (3)
+----------------
+    claude_ai_Gmail             lettura/invio/etichette/bozze
+    claude_ai_Google_Calendar   eventi, disponibilita'
+    claude_ai_Google_Drive      ricerca, lettura, creazione, condivisione
+
+    Piu' il server "ide" quando c'e' l'estensione VS Code collegata.
+
+MEMORIA PERSISTENTE
+-------------------
+    Claude Code tiene una memoria a file per progetto in
+    ~/.claude/projects/<progetto>/memory/, indicizzata da MEMORY.md.
+    E' per PROGETTO e per MACCHINA: la memoria del PC Windows su questo
+    progetto NON e' visibile dal box e viceversa. Se serve allinearle,
+    vanno copiate a mano.
+
+
+===============================================================================
+ PARTE 4 — COSA NON SERVE COPIARE
+===============================================================================
+
+Verificato sul PC Windows il 29/08/2026:
+
+  ~/.claude/skills/      NON ESISTE   -> nessuna skill custom
+  ~/.claude/agents/      NON ESISTE   -> nessun agent custom
+  ~/.claude/commands/    NON ESISTE   -> nessuno slash command custom
+  ~/.claude.json         mcpServers   -> NESSUNO configurato in locale
+                         enabledPlugins -> ASSENTE, nessun plugin installato
+
+Quindi:
+
+  * Gli MCP (Gmail, Calendar, Drive) sono CONNETTORI DELL'ACCOUNT claude.ai,
+    non configurazione locale. Le due macchine usano lo stesso account
+    (dreamsware@libero.it), quindi li hai gia' anche di la'. Il box infatti
+    riportava gia' "MCP servers: 3 connected".
+
+  * Le skill e i subagent sono BUILT-IN: arrivano con la versione della CLI.
+    Non c'e' niente da installare, solo da aggiornare.
+
+  * L'unico marketplace registrato e' quello ufficiale
+    (anthropics/claude-plugins-official), installato in automatico. E' solo
+    un CATALOGO di plugin disponibili: nessuno di essi risulta installato.
+    Se un domani ne vorrai uno:
+
+        /plugin
+
+MARKETPLACE UFFICIALE — cosa contiene, per riferimento
+-------------------------------------------------------
+  Plugin:  agent-sdk-dev, clangd-lsp, claude-code-setup,
+           claude-md-management, claude-security, code-modernization,
+           code-review, code-simplifier, commit-commands, csharp-lsp,
+           cwc-makers, example-plugin, explanatory-output-style,
+           feature-dev, frontend-design, gopls-lsp, hookify, jdtls-lsp,
+           kotlin-lsp, learning-output-style, lua-lsp, math-olympiad,
+           mcp-server-dev, mcp-tunnels, php-lsp, playground, plugin-dev,
+           pr-review-toolkit, project-artifact, pyright-lsp, ralph-loop,
+           receipts, ruby-lsp, rust-analyzer-lsp, security-guidance,
+           session-report, skill-creator, swift-lsp, typescript-lsp
+
+  MCP esterni: asana, context7, discord, fakechat, firebase, github,
+           gitlab, greptile, imessage, laravel-boost, linear, playwright,
+           serena, telegram, terraform
+
+  Per questo progetto potrebbero valere la pena:
+    clangd-lsp     analisi C/C++/CUDA nell'editor (diagnostica sui .cu/.cpp)
+    session-report riassunto di fine sessione
+    context7       documentazione di librerie aggiornata
+
+
+===============================================================================
+ PARTE 5 — ESTENSIONI VS CODE
+===============================================================================
+
+Rilevate sul PC Windows il 29/08/2026: 22 estensioni uniche
+(27 cartelle, alcune sono versioni vecchie rimaste su disco).
+
+INSTALLAZIONE IN BLOCCO
+-----------------------
+Sul box, da terminale:
+
+    for e in \
+      Anthropic.claude-code \
+      GrowthJack.claude-code-usage \
+      codeontherocks.claude-config \
+      codeflow-studio.claude-code-extension \
+      ms-vscode.cpptools-extension-pack \
+      ms-vscode.cpptools \
+      ms-vscode.cpptools-themes \
+      ms-vscode.cpp-devtools \
+      ms-vscode.cmake-tools \
+      jeff-hykin.better-cpp-syntax \
+      ms-python.python \
+      ms-python.vscode-pylance \
+      ms-python.debugpy \
+      ms-python.isort \
+      ms-python.vscode-python-envs \
+      ms-toolsai.jupyter \
+      ms-toolsai.jupyter-keymap \
+      ms-toolsai.jupyter-renderers \
+      ms-toolsai.vscode-jupyter-cell-tags \
+      ms-toolsai.vscode-jupyter-slideshow \
+      MS-CEINTL.vscode-language-pack-it \
+      genieai.chatgpt-vscode ; do
+        code --install-extension "$e" --force
+    done
+
+Verifica:      code --list-extensions | sort
+
+ELENCO RAGIONATO
+----------------
+  Claude
+    Anthropic.claude-code                  2.1.251  Claude Code for VS Code
+    GrowthJack.claude-code-usage           2.3.0    Claude Code Usage
+                                                    (consumo/statistiche)
+    codeontherocks.claude-config           2.3.0    Claude Config
+    codeflow-studio.claude-code-extension  0.1.10   Claude Code Assistant
+
+  C / C++ / CUDA  — le piu' utili per questo progetto
+    ms-vscode.cpptools-extension-pack      1.5.1    pack: tira dentro
+                                                    cpptools + themes +
+                                                    cmake-tools
+    ms-vscode.cpptools                     1.34.1   C/C++ (IntelliSense,
+                                                    debug)
+    ms-vscode.cpptools-themes              2.0.0
+    ms-vscode.cpp-devtools                 0.6.18   C/C++ DevTools
+    ms-vscode.cmake-tools                  1.23.52  CMake Tools
+    jeff-hykin.better-cpp-syntax           1.27.1   evidenziazione migliore
+
+  Python / Jupyter
+    ms-python.python                       2026.4.0
+    ms-python.vscode-pylance               2026.3.1
+    ms-python.debugpy                      2026.6.0
+    ms-python.isort                        2026.6.0
+    ms-python.vscode-python-envs           1.36.0
+    ms-toolsai.jupyter                     2025.9.1
+    ms-toolsai.jupyter-keymap              1.1.2
+    ms-toolsai.jupyter-renderers           1.3.0
+    ms-toolsai.vscode-jupyter-cell-tags    0.1.9
+    ms-toolsai.vscode-jupyter-slideshow    0.1.6
+
+  Altro
+    MS-CEINTL.vscode-language-pack-it               interfaccia in italiano
+    genieai.chatgpt-vscode                 0.0.13   ChatGPT (non serve per
+                                                    Lightspeed)
+
+NOTE
+----
+  * cpptools-extension-pack installa gia' cpptools, cpptools-themes e
+    cmake-tools. Nell'elenco sopra sono comunque espliciti, cosi' se il pack
+    fallisce hai lo stesso il resto.
+
+  * Per il codice CUDA: cpptools non capisce nativamente la sintassi .cu.
+    Se l'IntelliSense da' errori spuri sui kernel, in .vscode/settings.json
+    del progetto:
+
+        {
+          "files.associations": { "*.cu": "cpp", "*.cuh": "cpp" },
+          "C_Cpp.default.includePath": [
+            "${workspaceFolder}/include",
+            "${workspaceFolder}/kernels",
+            "/usr/local/cuda/include"
+          ],
+          "C_Cpp.default.defines": ["__CUDACC__"]
+        }
+
+  * RICORDA: se lanci Claude Code DALL'ESTENSIONE usi il server
+    dell'estensione, che si aggiorna per conto suo. Per avere la CLI
+    aggiornata lancia da terminale (vedi PARTE 1).
+
+
+===============================================================================
+ PARTE 6 — MEMORIA DEL PROGETTO
+===============================================================================
+
+La memoria di Claude Code e' per PROGETTO e per MACCHINA: quella costruita
+sul PC Windows su Lightspeed non e' visibile dal box.
+
+E' stata esportata qui:
+
+    /srv/condivisa/LS_v.11.8 multigpu/claude_memory/
+
+Contenuto (11 file, MEMORY.md e' l'indice):
+
+    MEMORY.md                                  indice, una riga per voce
+    lightspeed-version-branches.md             MASTER = la condivisa;
+                                               non toccare la copia Desktop
+    lightspeed-v11-9-build-verified.md         build OK, self-test ALL PASS,
+                                               chiave db22d0e56040 trovata
+    lightspeed-throughput-baseline.md          903 MH/s su RTX 3080,
+                                               occupancy 33%, 156 registri
+    selftest-48-does-not-exercise-dp-sizing.md il config di test forza
+                                               DP_MODULUS: il K misurato
+                                               non vale
+    false-positive-diagnosis-state.md          cosa e' provato, cosa e'
+                                               smentito, cosa e' aperto
+    bump-version-every-update.md               la versione sta in version.h
+    puzzle-135-solved-retarget-needed.md       #135 risolto il 28/07/2026
+    lightspeed-remaining-work.md               tame riusabili, DP store
+    glv-stays-the-base.md                      GLV resta, non proporre di
+                                               toglierlo
+    rckangaroo-reference.md                    K=1.15, DP 14-32, GH/s
+
+COME USARLA DALL'ALTRA PARTE
+----------------------------
+Non c'e' un import automatico. Due modi:
+
+  a) all'inizio della sessione:
+         leggi claude_memory/MEMORY.md e i file che ti servono
+
+  b) copiarla nella memoria locale del box:
+         mkdir -p ~/.claude/projects/<nome-progetto>/memory/
+         cp "/srv/condivisa/LS_v.11.8 multigpu/claude_memory/"*.md \
+            ~/.claude/projects/<nome-progetto>/memory/
+
+     Il <nome-progetto> e' la cartella che Claude Code crea da solo sotto
+     ~/.claude/projects/ per questo path: guarda quale compare dopo la
+     prima sessione aperta in /srv/condivisa/LS_v.11.8 multigpu.
+
+  ATTENZIONE: se entrambe le macchine scrivono memoria sullo stesso
+  progetto, divergono come e' successo per il codice. Meglio che la
+  memoria "buona" resti una sola e l'altra la legga.
+
+
+===============================================================================
+ CHECKLIST FINALE
+===============================================================================
+
+  [ ] claude --version  ->  2.1.251
+  [ ] lanciato da terminale, NON da VS Code
+  [ ] /model            ->  Opus 5
+  [ ] settings.json allineato (decidendo su bypassPermissions)
+  [ ] /status           ->  versione e modello giusti
+  [ ] /mcp              ->  3 server connessi
+  [ ] code --list-extensions  ->  22 estensioni
+  [ ] claude_memory/ letta o importata
+
+===============================================================================

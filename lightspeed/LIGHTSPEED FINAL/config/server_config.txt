@@ -1,0 +1,33 @@
+# Lightspeed Server Configuration
+# ================================
+
+# Search range (same as client config)
+START_RANGE=0000000000000000000000000000000000000000000000080000000000000000
+END_RANGE=00000000000000000000000000000000000000000000000fffffffffffffffff
+PUBLIC_KEY=0337f114b111111111111111111111111111111111111111111111111111111111
+
+# Server port
+SERVER_PORT=19800
+
+# Hash table capacity (0 = auto from range bits)
+SERVER_HASH_CAPACITY=0
+
+# Checkpoint interval in seconds (0 = disabled)
+CHECKPOINT_INTERVAL=300
+
+# Jump table parameters (shared with all clients)
+JUMP_TABLE_SIZE=256
+JUMP_TABLE_SEED=12345
+
+# DP modulus (0 = auto)
+DP_MODULUS=0
+
+# Kangaroo parameters (sent to clients)
+MAX_HOPS=8192
+KANGAROOS_PER_THREAD=16
+STEPS_PER_CYCLE=256
+DP_CHECK_INTERVAL=32
+DP_OVERHEAD_TARGET=0.25
+
+# Max connected clients
+MAX_CLIENTS=1000

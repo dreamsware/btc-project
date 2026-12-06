@@ -1,0 +1,8 @@
+Lightspeed:  v11.25
+Private Key: 0x0000000000000000000000000000000000000000000000000fc07a1825367bbe
+Public Key:  0348e843dc5b1bd246e6309b4924b81543d02b16c8083df973a89ce2c7eb89a10d
+Round:       4
+Total Hops:  26236813312
+Range bits:  59
+K_effective: 34.556  (SOTA v2 = 1.15, classic = 2.10)
+GLV orbit:   0

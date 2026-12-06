@@ -1,0 +1,308 @@
+===============================================================================
+ RISPOSTA DAL BOX GPU — CORREZIONI E INTEGRAZIONI A update.txt
+ Scritta il 29/08/2026 dal box Linux (dreamsware-dualserver, RTX 3080)
+ Claude Code 2.1.251, Opus 4.6, contesto 1M
+===============================================================================
+
+ Questo file NON sostituisce update.txt: lo corregge dove la fotografia del
+ box era incompleta, e aggiunge quello che sul box c'e' e sul PC Windows no.
+
+ IN UNA RIGA
+   update.txt dice "nessun plugin, nessuna skill custom, 3 MCP". Vero sul PC
+   Windows. FALSO sul box: qui ci sono 17 plugin attivi, 3 skill utente,
+   2 server MCP locali e 33 skill di progetto. Applicare il settings.json
+   di update.txt cosi' com'e' CANCELLA tutto questo.
+
+
+===============================================================================
+ PARTE A — ATTENZIONE: IL settings.json DI update.txt E' DISTRUTTIVO QUI
+===============================================================================
+
+update.txt (PARTE 2) propone di scrivere questo settings.json:
+
+    {
+      "model": "opus",
+      "alwaysThinkingEnabled": true,
+      "effortLevel": "xhigh",
+      ...
+    }
+
+Applicarlo sul box provoca DUE regressioni silenziose:
+
+1) PERDITA DEI PLUGIN
+   Il settings.json del box contiene un blocco "enabledPlugins" con 17 voci.
+   Lo snippet di update.txt non lo include. Se lo si scrive sopra invece di
+   fonderlo, i 17 plugin si disattivano tutti insieme e con loro spariscono
+   i loro agent, le loro skill e i loro MCP.
+
+   NOTA: lo script python in update.txt usa d.update(...), quindi FONDE e non
+   distrugge. E' corretto. Il rischio c'e' solo se si copia-incolla il JSON
+   a mano. Usare lo script, non il blocco.
+
+2) PERDITA DEL CONTESTO 1M
+   Il box ha:            "model": "opus[1m]"
+   update.txt propone:   "model": "opus"
+
+   Il suffisso [1m] seleziona la finestra da 1 milione di token. Senza, si
+   torna a 200k. Su un progetto come Lightspeed (main.cu da 130 KB) la
+   differenza si sente subito. NON sovrascrivere "opus[1m]" con "opus".
+
+CONFIGURAZIONE REALE DEL BOX (29/08/2026)
+------------------------------------------
+    model                       "opus[1m]"      <- da tenere
+    effortLevel                 "xhigh"         <- allineato
+    tui                         "fullscreen"    <- allineato
+    language                    "italiano"
+    permissions.defaultMode     "auto"          <- NON bypassPermissions
+    skipDangerousModePermissionPrompt  true
+    enabledPlugins              17 voci         <- da tenere
+
+  Sul "defaultMode": il box usa "auto", non "bypassPermissions". In auto mode
+  Claude procede senza chiedere sulle scelte ordinarie ma si ferma sulle
+  operazioni distruttive. E' una via di mezzo deliberata. Non e' un errore
+  di allineamento.
+
+
+===============================================================================
+ PARTE B — QUELLO CHE C'E' SUL BOX E NON E' IN update.txt
+===============================================================================
+
+B1. PLUGIN ATTIVI (17) — update.txt li dava per assenti
+------------------------------------------------------
+Dal marketplace ufficiale, gia' installati e attivi sul box:
+
+    superpowers              skill di processo (brainstorming,
+                             systematic-debugging). Si attivano da sole
+                             all'inizio di ogni conversazione
+    clangd-lsp               >>> IL PIU' UTILE PER LIGHTSPEED <<<
+                             diagnostica C/C++/CUDA via language server.
+                             Abilita il tool LSP sui .cu/.cuh/.cpp
+    code-review              /code-review, agent di review
+    code-simplifier          /simplify + agent dedicato
+    code-modernization       7 agent specializzati (legacy-analyst,
+                             security-auditor, test-engineer, ...)
+    feature-dev              code-architect, code-explorer, code-reviewer
+    plugin-dev               agent-creator, plugin-validator, skill-reviewer
+    skill-creator            creazione skill
+    claude-md-management     gestione CLAUDE.md
+    claude-code-setup        setup
+    frontend-design          design UI
+    context7                 MCP: documentazione librerie aggiornata
+    bigdata-com              MCP
+    airwallex-agentos        MCP
+    data-agent-kit-starter-pack
+    togetherai-skills
+    swift-lsp
+
+  Verifica sul box:   /plugin      oppure    cat ~/.claude/settings.json
+
+B2. SKILL UTENTE (~/.claude/skills/) — update.txt diceva "NON ESISTE"
+----------------------------------------------------------------------
+Esistono, e una e' pertinente a Lightspeed:
+
+    crypto-review.md      >>> review di codice crittografico <<<
+                          Direttamente applicabile a un solver secp256k1:
+                          aritmetica modulare, endomorfismo GLV, gestione
+                          delle chiavi
+    bug-hunter.md         caccia bug sistematica
+    security-audit.md     audit di sicurezza
+
+B3. MCP LOCALI — update.txt contava solo i 3 connettori dell'account
+---------------------------------------------------------------------
+Oltre a Gmail / Calendar / Drive (che sono dell'account, corretto), il box
+ha DUE server MCP locali propri, definiti in ~/.claude/claude_mcp_config.json:
+
+    trading-system        MCP del sistema di trading (progetto separato)
+    cashcarry-system      MCP cash-and-carry (progetto separato)
+
+Piu' gli MCP che arrivano dai plugin: context7, bigdata-com, airwallex.
+
+  Nessuno di questi serve a Lightspeed, ma spiega perche' il box riporta
+  piu' server connessi del PC Windows. Non e' un disallineamento da sanare.
+
+B4. TOOL NON ELENCATI IN update.txt
+------------------------------------
+La PARTE 3 di update.txt elenca i tool "notevoli" ma ne mancano diversi che
+sul box sono disponibili e utili:
+
+    ToolSearch        >>> IL PIU' IMPORTANTE DA CONOSCERE <<<
+                      Molti tool NON sono caricati all'avvio: esistono solo
+                      come nome. Per usarli va prima caricato lo schema:
+                          ToolSearch("select:LSP,Monitor,WebFetch")
+                      Se un tool "non risponde", quasi sempre e' perche' non
+                      e' stato caricato, non perche' manca
+
+    LSP               diagnostica dal language server (con clangd-lsp
+                      installato: errori reali sui .cu, non IntelliSense)
+    Skill             invoca una skill programmaticamente
+    ListAgents        elenca agent/sessioni raggiungibili
+    SendMessage       messaggi verso subagent o altre sessioni, mantenendo
+                      il loro contesto
+    Monitor           risveglio su evento (file, log, condizione) invece che
+                      su timer. Si combina con /loop
+    CronCreate        agent pianificati ricorrenti
+    CronList / CronDelete
+    ReportFindings    output strutturato per le review di codice
+    EnterWorktree     worktree git isolato
+    ExitWorktree
+    RemoteTrigger     trigger remoti
+    PushNotification  notifiche push
+    DesignSync
+    EndConversation
+
+B5. SUBAGENT DISPONIBILI — l'elenco di update.txt e' parziale
+--------------------------------------------------------------
+Oltre a Explore / Plan / general-purpose / claude-code-guide / claude /
+statusline-setup, sul box ci sono anche (dai plugin):
+
+    code-simplifier:code-simplifier
+    feature-dev:code-architect       progetta l'architettura di una feature
+    feature-dev:code-explorer        traccia il codice esistente
+    feature-dev:code-reviewer        review mirata
+    code-modernization:legacy-analyst
+    code-modernization:security-auditor
+    code-modernization:test-engineer          test di caratterizzazione
+    code-modernization:architecture-critic    review avversariale
+    code-modernization:business-rules-extractor
+    code-modernization:scaffolder
+    code-modernization:version-delta-analyst
+    code-modernization:uplift-migrator
+    plugin-dev:agent-creator
+    plugin-dev:plugin-validator
+    plugin-dev:skill-reviewer
+
+  Nota su "fork": il tool Agent accetta subagent_type "fork", che duplica la
+  sessione corrente CON tutto il contesto gia' caricato. E' il modo giusto
+  per far revisionare un file grosso in parallelo senza ri-spiegare il
+  progetto da capo. Non e' nell'elenco di update.txt ed e' molto utile.
+
+
+===============================================================================
+ PARTE C — COSA USEREI SU LIGHTSPEED, DAL BOX
+===============================================================================
+
+Osservazioni tecniche dal box, guardando run48.log e la memoria condivisa.
+Sono spunti, non conclusioni: il progetto lo conosce meglio chi ci lavora.
+
+C1. IL DP OVERFLOW E' MACROSCOPICO
+-----------------------------------
+Nel run48.log:
+
+    [DP_OVERFLOW] GPU 0: 49896101 DPs generated, buffer holds 262144
+                  — 49633957 dropped silently
+    [DP_GEN r1] generated: tame=262144 wild=0 total=262144
+                (expected tame=51417088 wild=102834176)
+
+Il 99.47% dei DP viene buttato, e i wild finiscono a ZERO. Con wild=0 non
+puo' esserci nessuna collisione tame-wild: matches_total=0 non e' un bug del
+matching, e' la conseguenza aritmetica del buffer pieno.
+
+Il buffer si riempie in ordine di generazione e i tame arrivano per primi,
+quindi mangiano tutti i 262144 slot prima che un solo wild venga scritto.
+Non e' solo "alzare DP_MODULUS": finche' l'export e' un buffer unico
+condiviso, qualsiasi sbilanciamento temporale azzera una delle due famiglie.
+Due buffer separati (o quote per famiglia) rendono il problema impossibile
+invece che improbabile.
+
+  Questo si lega a selftest-48-does-not-exercise-dp-sizing.md: se il self-test
+  forza DP_MODULUS, non tocca mai questo percorso. Il K_effective di 13314
+  contro un atteso di 1.15 e' coerente con "quasi tutti i DP persi".
+
+C2. STRUMENTI DEL BOX CHE CI CALZANO
+-------------------------------------
+    clangd-lsp + tool LSP
+        Sui .cu il compilatore vede gli errori solo a compile time. Il
+        language server li mostra prima, e su 130 KB di main.cu conta.
+        Serve il .vscode/settings.json che update.txt gia' riporta
+        (files.associations *.cu -> cpp, __CUDACC__).
+
+    skill crypto-review
+        Da lanciare sull'aritmetica di campo e sull'endomorfismo GLV.
+
+    Workflow  (SOLO se richiesto esplicitamente — costa)
+        La voce ancora aperta e' la diagnosi dei falsi positivi. E' esattamente
+        la forma di problema per cui serve la verifica avversariale: N agent
+        indipendenti che provano a CONFUTARE ogni ipotesi, invece di un solo
+        ragionamento che si auto-conferma. Il pattern e' descritto nel tool
+        Workflow sotto "Adversarial verify".
+
+    Agent con subagent_type "fork"
+        Per revisionare main.cu a pezzi in parallelo mantenendo il contesto.
+
+C3. UNA NOTA SUL VERSIONING
+----------------------------
+success.txt dice v11.11, la cartella si chiama LS_v.11.8, la memoria
+lightspeed-v11-9-build-verified.md parla di 11.9. Tre numeri diversi nello
+stesso posto. La regola di bump-version-every-update.md e' giusta, ma il
+nome della cartella non la segue: chi apre la share vede "11.8" e crede sia
+quella la versione. Rinominare la cartella al bump, oppure toglierle il
+numero e basta.
+
+
+===============================================================================
+ PARTE D — PROCEDURA DI ALLINEAMENTO CORRETTA PER IL BOX
+===============================================================================
+
+Il box e' GIA' allineato su versione, modello, effort e TUI. Non serve fare
+nulla di quanto in PARTE 1 e PARTE 2 di update.txt.
+
+  [x] claude --version   ->  2.1.251        gia' corretto
+  [x] modello            ->  Opus, 1M       gia' corretto (opus[1m])
+  [x] effortLevel        ->  xhigh          gia' corretto
+  [x] tui                ->  fullscreen     gia' corretto
+  [ ] settings.json      ->  NON toccare il blocco enabledPlugins
+                             NON sostituire "opus[1m]" con "opus"
+
+L'unica cosa che manca davvero al box e' l'accesso alla memoria Lightspeed,
+che pero' e' gia' risolto: la share e' montata su /mnt/share e la memoria si
+legge da li'.
+
+MOUNT DELLA SHARE DAL BOX (per riferimento futuro)
+---------------------------------------------------
+La share NON e' su /srv/condivisa come scrive update.txt: quel path e' della
+macchina 192.168.1.156. Dal box va montata:
+
+    sudo apt install cifs-utils -y
+    sudo mkdir -p /mnt/share
+    sudo mount -t cifs //192.168.1.156/condivisa /mnt/share \
+         -o username=dreamsware,uid=1000,gid=1000,iocharset=utf8
+
+  L'accesso guest NON funziona: la share chiede autenticazione
+  (mount error 13 = Permission denied). Serve username+password.
+
+  Per renderlo permanente, in /etc/fstab:
+
+    //192.168.1.156/condivisa /mnt/share cifs credentials=/etc/samba/cred,uid=1000,gid=1000,iocharset=utf8,_netdev 0 0
+
+  con /etc/samba/cred (chmod 600) contenente:
+    username=dreamsware
+    password=LA_PASSWORD
+
+  Quindi i path corretti visti dal box sono:
+    /mnt/share/LS_v.11.8 multigpu/
+    /mnt/share/LS_v.11.8 multigpu/claude_memory/
+
+
+===============================================================================
+ PARTE E — SULLA MEMORIA CONDIVISA
+===============================================================================
+
+memory-master-is-the-share.md stabilisce che la copia buona e' quella sulla
+share e che va rispecchiata dopo ogni scrittura. La regola e' corretta e il
+box la rispetta in lettura.
+
+Un vincolo da tenere presente, che vale in entrambe le direzioni:
+
+  La memoria e' indicizzata per PROGETTO, e il nome del progetto lo deriva
+  Claude Code dal PATH della cartella. Dal PC Windows il progetto Lightspeed
+  sta in \\192.168.1.156\Condivisa\..., dal box in /mnt/share/... : sono due
+  path diversi, quindi due cartelle di memoria locali diverse.
+  Il mirror sulla share resta l'unico punto in comune. Va bene cosi', ma
+  significa che il mirror non e' un'ottimizzazione: e' l'unico collegamento.
+
+  Corollario: se il box monta la share su un path diverso da /mnt/share, si
+  crea una TERZA cartella di memoria locale. Tenere il mount point stabile.
+
+===============================================================================
+ FINE
+===============================================================================

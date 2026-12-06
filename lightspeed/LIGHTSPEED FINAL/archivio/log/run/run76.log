@@ -1,0 +1,18 @@
+[VERSION] Lightspeed v11.12
+[DP_SIZING] range=75 bit  sqrt(N)=1.374e+11  DP_MODULUS=2^13
+[DP_SIZING] DPs at solve=1.929e+07  table fill=28.7%  kangaroos=4194304
+[DP_SIZING] overhead ratio=0.250  ->  K_effective=1.40  (SOTA=1.15)
+[DP_SIZING] kangaroo count capped 8249328 -> 4194304 to hold the ratio;
+[DP_SIZING]   more kangaroos would ADD work, not remove it.
+[GPU 0] rcstyle mode (K=16): split buffers skipped
+[JUMP_SEED] seed=12345
+[JUMP_TABLE] step_base=37  entries=512  avg=2^35.5  min=2^23.6  max=2^37.0
+[JMP_VERIFY] j=0 dist=2^36.2  x_lo: act=0xe93703dc0674df7c exp=0xe93703dc0674df7c OK
+[JMP_VERIFY] j=1 dist=2^35.0  x_lo: act=0x05a1569c4cf4fae0 exp=0x05a1569c4cf4fae0 OK
+[JMP_VERIFY] j=2 dist=2^36.0  x_lo: act=0xa75458b300490521 exp=0xa75458b300490521 OK
+[CONST_MEM] c_use_cpu_hash_only=0
+[SHARED_MEM] Configured MaxShared carve-out for rcstyle kernels (JTS=512)
+[PRE-WALK] Kang #0: type=0 inv=0 prev_jump=65535
+[PRE-WALK]   point.x[0]=0xbbef1c480a554021  point.z[0]=0xcfe70684e205a799
+[PRE-WALK]   dist=0x0000000000000000000000000000000000000000000000000018000600018000
+[PRE-WALK]   actual_x_lo=0xbbef1c480a554021  expected_x_lo=0x667b634d600f9088  Z=14980949853268715417  MISMATCH (note: Z may not be 1)
