@@ -1,0 +1,12 @@
+precision
+*.o
+*.cache
+.vscode/
+.claude/
+RS1_FILE_ADDRESSES/
+RS2_FILE_CASUAL/
+RS3A_DB_SEARCH/
+RS3B_SINGLE_ADDRESSES/
+RS3_FILE_FUND/
+RS4_FINGERPRINT/
+*.xls
