@@ -1,0 +1,46 @@
+# Lightspeed Brute Force - Configuration
+# ========================================
+
+# --- Search Mode ---
+# MODE=single  → single address brute force (requires ADDRESS)
+# MODE=multi   → multi-target simultaneous search (requires PUZZLE_FILE)
+# MODE=auto    → auto-detect from config fields (default)
+#
+# Rules:
+#   MODE=single + ADDRESS      → searches for a single address
+#   MODE=multi  + PUZZLE_FILE  → searches all addresses simultaneously
+#   MODE=auto   (or omitted)   → deduces from ADDRESS/PUZZLE_FILE presence
+#   MODE=single without ADDRESS     → error
+#   MODE=multi  without PUZZLE_FILE → error
+MODE=multi
+
+# Target Bitcoin address (P2PKH, starts with '1')
+# Required for MODE=single
+# This is Bitcoin Puzzle #20 (known key: 0xD2C55)
+ADDRESS=1HsMJxNiV7TLxmoF6uJNkydxPFDog4NQum
+
+# Search range (hex). Puzzle #20 is in the 2^19 to 2^20 range.
+RANGE_START=0x400000000000000000
+RANGE_END=0x7fffffffffffffffff
+
+# --- Multi-Target Mode ---
+# CSV file with addresses (one per line: address,status)
+# Results are written back into the same CSV file (column 2).
+# Required for MODE=multi
+PUZZLE_FILE=puzzles.csv
+
+# Max search time in seconds (0 = unlimited)
+MAX_TIME=0
+
+# GPU grid configuration
+# Total threads = BLOCK_SIZE * NUM_BLOCKS
+BLOCK_SIZE=256
+NUM_BLOCKS=2048
+
+# Number of GPUs (0 = auto-detect)
+NUM_GPUS=0
+
+# GLV endomorphism: true = 6 checks/point (3 GLV × 2 parity)
+#                   false = 2 checks/point (1 × 2 parity, faster per-point)
+# For puzzle solving (known range), false is ~3× more effective
+GLV=false

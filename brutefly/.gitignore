@@ -1,0 +1,4 @@
+brute
+*.o
+*.cache
+.vscode/
